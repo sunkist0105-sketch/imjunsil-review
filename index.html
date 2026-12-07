@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>12월 대본 수정 페이지</title>
+<title>임준실 대본 검토 페이지</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap">
 <style>
@@ -72,19 +72,234 @@ textarea:focus-visible { outline:none; border-color:var(--point); }
 @keyframes spin { to { transform:rotate(360deg); } }
 .saved-msg { min-height:1.6em; margin:12px 0 0; font-weight:600; color:var(--leaf); }
 .saved-msg.err { color:var(--warn); }
+.review { border-top:1px dashed var(--line); margin:22px auto 0; padding-top:18px; max-width:520px; }
+.review-done { font:inherit; font-size:17px; font-weight:700; color:var(--leaf); background:transparent; border:2px solid var(--point); border-radius:12px; padding:12px 28px; cursor:pointer; min-width:220px; }
+.review-done:focus-visible { outline:3px solid var(--point); outline-offset:3px; }
+.review-done.ok { color:var(--bg); background:var(--leaf); border-color:var(--leaf); }
+.review-done.busy { opacity:.7; }
+.review-msg { min-height:1.6em; margin:10px 0 0; font-weight:600; color:var(--leaf); }
+.review-msg.err { color:var(--warn); }
+.ep .s.is-done { color:var(--bg); background:var(--leaf); display:inline-block; border-radius:6px; padding:1px 8px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior:smooth; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div id="v-home">
-    <h1>12월 대본 수정 페이지</h1>
+    <h1>임준실 대본 검토 페이지</h1>
     <p class="notice" hidden></p>
+    <h3 class="old-h">곶간에서 임신난다</h3>
+    <div class="eps"><a class="ep" href="#ep9"><div class="no">(곶간1) · 진료 기록 #009</div><div class="t">검사 예약 전에 보건소 먼저, 부부 검사비 최대 18만 원 지원</div><div class="s" id="ep9-count">검토 전</div></a><a class="ep" href="#ep10"><div class="no">(곶간2) · 진료 기록 #010</div><div class="t">피곤해서 비타민 담은 아내, 결제 전에 성분표부터 더하세요</div><div class="s" id="ep10-count">검토 전</div></a></div>
+    <h3 class="old-h">12월 대본</h3>
     <div class="eps"><a class="ep" href="#ep5"><div class="no">(임신준비4) · 진료 기록 #005</div><div class="t">엽산은 챙긴 신혼부부, 그다음은 검사·예방접종·치과예요</div><div class="s" id="ep5-count">검토 전</div></a><a class="ep" href="#ep6"><div class="no">(임신준비5) · 진료 기록 #006</div><div class="t">금지 목록 12개를 쓴 신혼부부, 커피는 줄이면 되고 남편 약통은 열어 보세요</div><div class="s" id="ep6-count">검토 전</div></a><a class="ep" href="#ep7"><div class="no">(임신준비6) · 진료 기록 #007</div><div class="t">생리 주기가 30~50일인 만 33세, 1년 기다리지 말고 지금 배란부터 확인하세요</div><div class="s" id="ep7-count">검토 전</div></a><a class="ep" href="#ep8"><div class="no">(난임2) · 진료 기록 #008</div><div class="t">검사를 마친 만 37세 부부, 인공수정과 시험관은 정자와 난자가 만나는 곳이 다릅니다</div><div class="s" id="ep8-count">검토 전</div></a></div>
     <h3 class="old-h">지난 11월 대본</h3>
     <div class="eps"><a class="ep" href="#ep1"><div class="no">(임신준비1) · 진료 기록 #001</div><div class="t">배란일에 올인한 부부, 배란 전 5일부터가 가임기입니다</div><div class="s" id="ep1-count">검토 전</div></a><a class="ep" href="#ep2"><div class="no">(임신준비2) · 진료 기록 #002</div><div class="t">아이 둘 원하는 만 35세 부부, 자녀계획부터 다시 짰습니다</div><div class="s" id="ep2-count">검토 전</div></a><a class="ep" href="#ep3"><div class="no">(임신준비3) · 진료 기록 #003</div><div class="t">난소 나이 42세가 나온 만 33세, 자연임신 시작하기</div><div class="s" id="ep3-count">검토 전</div></a><a class="ep" href="#ep4"><div class="no">(난임1) · 진료 기록 #004</div><div class="t">임신 시도 6개월째인 만 37세 부부, 난임병원에 가 볼 때입니다</div><div class="s" id="ep4-count">검토 전</div></a></div>
   </div>
-  <div class="view" id="v-ep5" hidden>
+  <div class="view" id="v-ep9" hidden>
+    <a class="back" href="#">← 대본 목록</a>
+    <div class="brand">(곶간1) · 진료 기록 #009</div>
+    <h2>검사 예약 전에 보건소 먼저, 부부 검사비 최대 18만 원 지원</h2>
+    <p class="notice" hidden></p>
+    <nav class="toc" aria-label="바로가기"><a href="#ep9" data-jump="ep9-s-chart">차트</a><a href="#ep9" data-jump="ep9-s-opening">오프닝</a><a href="#ep9" data-jump="ep9-s-n1">차트 읽기</a><a href="#ep9" data-jump="ep9-s-1act">1막</a><a href="#ep9" data-jump="ep9-s-2act">2막</a><a href="#ep9" data-jump="ep9-s-3act">3막</a><a href="#ep9" data-jump="ep9-s-4act">4막</a><a href="#ep9" data-jump="ep9-s-5act">5막</a><a href="#ep9" data-jump="ep9-s-tip">끝 한마디</a><a href="#ep9" data-jump="ep9-s-pdq">PD 질문</a><a href="#ep9" data-jump="ep9-s-check">확인 부탁</a><a href="#ep9" data-jump="ep9-s-overall">전체</a><a href="#ep9" data-jump="ep9-s-save" class="go-save">저장하기</a></nav>
+    <section class="sec" id="ep9-s-chart">
+  <header class="sec-hd"><span class="kicker">준비</span><h3>진료 기록 #009</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="line"><b class="ex">(예시)</b> 진료 기록 #009 · 이해를 돕기 위한 가상 사례</p><table class="chart"><tr><th>나이</th><td>아내 만 33세 / 남편 만 35세</td></tr><tr><th>이벤트</th><td>결혼 8개월 · 임신 준비 시작 1개월</td></tr><tr><th>상담 내용</th><td>둘 다 건강한지 검사 한 번 받아 보고 싶음 — 아내 AMH·초음파 / 남편 정액검사</td></tr><tr><th>곶간 장부</th><td>받을 수 있는 돈 ____원 / 놓칠 뻔한 돈 ____원</td></tr></table><p class="memo-h">추가 상담 메모</p><ul class="memo"><li>“다음 주 토요일에 둘이 같이 검사 예약해 뒀어요.”</li><li>“지원금은 난임이어야 받는 거죠? 저희는 아직 아니라서요.”</li><li>“엽산은 인터넷으로 샀어요.”</li><li>“혹시 시술하게 되면 회사엔 연차 쓰려고요.”</li></ul></div>
+    <div class="fb"><label for="fb-ep9-chart">수정할 부분</label>
+      <textarea id="fb-ep9-chart" data-ep="ep9" data-section="chart" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep9-s-opening">
+  <header class="sec-hd"><span class="kicker">오프닝</span><h3>카메라를 보며</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="line"><b class="ex">(예시)</b> 임신 준비 검사, 병원 예약부터 하셨나요? 잠깐만요. 보건소가 먼저예요.</p><p class="line">순서만 바꿔도 부부 검사비를 최대 18만 원까지 지원받을 수 있거든요.</p><p class="line">이번 달 곶간 소식, 지금 열어 볼게요.</p><p class="key"><span>꼭 전해 주실 한 줄</span>검사 예약 전에 보건소 먼저. 순서만 바꿔도 최대 18만 원.</p></div>
+    <div class="fb"><label for="fb-ep9-opening">수정할 부분</label>
+      <textarea id="fb-ep9-opening" data-ep="ep9" data-section="opening" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep9-s-n1">
+  <header class="sec-hd"><span class="kicker">차트 읽기</span><h3>차트 읽기</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="line"><b class="ex">(예시)</b> 결혼 8개월, 이제 막 준비를 시작한 부부네요.</p><p class="line">시작하자마자 둘이 같이 검사부터 받겠다는 거, 저는 아주 좋다고 생각해요.</p></div>
+    <div class="fb"><label for="fb-ep9-n1">수정할 부분</label>
+      <textarea id="fb-ep9-n1" data-ep="ep9" data-section="n1" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep9-s-1act">
+  <header class="sec-hd"><span class="kicker">1막</span><h3>예약을 먼저 한 부부</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="pd">PD: 오늘 장부 주인은 검사를 미리 예약해 둔 부부예요.</p><p class="prop">✋ 메모 첫 줄 ‘다음 주 토요일에 예약’에 동그라미</p><p class="line"><b class="ex">(예시)</b> 그런데 여기, ‘다음 주 토요일에 예약해 뒀어요.’ 보건소 신청은요?</p><p class="line">이 검사, 나라에서 지원해 주는 게 있는데요. 보건소에 먼저 신청하고 받아야 해요. 신청 전에 받은 검사는 나중에 돌려받을 수 없어요. <span class="tag">팩트 체크</span></p><p class="pd">PD: 칭찬하다가 갑자기 멈추셨어요.</p><p class="key"><span>꼭 전해 주실 한 줄</span>검사 예약은 두고, 보건소 신청부터.</p></div>
+    <div class="fb"><label for="fb-ep9-1act">수정할 부분</label>
+      <textarea id="fb-ep9-1act" data-ep="ep9" data-section="1act" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep9-s-2act">
+  <header class="sec-hd"><span class="kicker">2막</span><h3>곶간 소식 ① 임신 준비 검사비</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="pd">PD: 이거 난임 부부만 받는 거 아니에요?</p><p class="line"><b class="ex">(예시)</b> 아니에요. 만 20세부터 49세까지면 돼요. 결혼을 안 했어도 받을 수 있어요. 아이를 생각하는 분이면 미리 내 몸을 알아 두라는 제도예요. <span class="tag">팩트 체크</span></p><p class="line">여성은 난소 나이를 보는 AMH 검사와 부인과 초음파, 남성은 정액검사예요. 여성은 최대 13만 원, 남성은 최대 5만 원까지요. <span class="tag">팩트 체크</span></p><p class="line">한 번 받고 끝도 아니에요. 나이 구간마다 한 번씩, 최대 세 번이에요. 29세까지 한 번, 30에서 34세에 한 번, 35세부터 49세에 한 번. <span class="tag">팩트 체크</span></p><p class="line">이 부부는 아내가 33세니까 지금 구간에서 한 번 받고, 35세가 넘으면 또 받을 수 있어요.</p><p class="pd">PD: 남편분들 이 말 들으면 핑계가 하나 줄겠네요.</p><p class="free">💬 원장님 반응 — 검사는 둘이 같이 받는 게 맞다는 말로 본론으로</p><p class="key"><span>꼭 전해 주실 한 줄</span>만 20~49세면 결혼 안 해도, 난임 아니어도 대상이에요.</p></div>
+    <div class="fb"><label for="fb-ep9-2act">수정할 부분</label>
+      <textarea id="fb-ep9-2act" data-ep="ep9" data-section="2act" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep9-s-3act">
+  <header class="sec-hd"><span class="kicker">3막</span><h3>곶간 소식 ② 보건소 가는 순서</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="pd">PD: 보건소 가서 뭐라고 하면 돼요?</p><p class="line"><b class="ex">(예시)</b> ‘임신 사전건강관리 신청하러 왔어요’ 하시면 돼요. 사는 곳 보건소에 신청하면 검사 의뢰서를 줘요. 그걸 들고 참여하는 병원에서 검사를 받고, 비용을 청구하는 순서예요. 온라인으로 신청되는 곳도 있으니까 사는 곳 보건소에 먼저 물어보세요.</p><p class="line">그리고 엽산은 인터넷으로 사셨네요. 잘하셨어요. 보건소 가시는 김에 엽산도 물어보세요. 임신 준비하는 분께 엽산을 주는 곳이 있는데, 지역마다 달라요. <span class="tag">팩트 체크</span></p><p class="key"><span>꼭 전해 주실 한 줄</span>보건소 한 번 갈 때, 검사 신청하고 엽산도 물어보기.</p></div>
+    <div class="fb"><label for="fb-ep9-3act">수정할 부분</label>
+      <textarea id="fb-ep9-3act" data-ep="ep9" data-section="3act" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep9-s-4act">
+  <header class="sec-hd"><span class="kicker">4막</span><h3>곶간 소식 ③ 혹시 시술로 넘어가면</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="pd">PD: 이 부부는 아직 아니지만, 혹시 시험관까지 가게 되면요?</p><p class="line"><b class="ex">(예시)</b> 그때 알아 두실 게 두 가지예요. 먼저 건강보험이요. 지금은 아이 한 명당 시험관 20번, 인공수정 5번, 모두 25번까지 건강보험이 돼요. 소득은 상관없어요. <span class="tag">팩트 체크</span></p><p class="line">거기에 사는 곳에서 시술비를 따로 지원해 주는 게 있는데, 이건 지역마다 다르니까 보건소에서 같이 확인하세요.</p><p class="line">그리고 이번 달 새 소식이요. 메모에 ‘회사엔 연차 쓰려고요’라고 적혀 있죠. 인공수정이나 시험관 같은 난임 치료를 받을 때는 연차 말고 난임치료휴가가 있어요. 1년에 6일인데, 그중 유급이 2일에서 4일로 늘었어요. 2026년 11월 27일부터요. <span class="tag">팩트 체크</span></p><p class="key"><span>꼭 전해 주실 한 줄</span>시술은 건강보험 25회 + 사는 곳 지원, 휴가는 연차 말고 난임치료휴가.</p></div>
+    <div class="fb"><label for="fb-ep9-4act">수정할 부분</label>
+      <textarea id="fb-ep9-4act" data-ep="ep9" data-section="4act" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep9-s-5act">
+  <header class="sec-hd"><span class="kicker">5막</span><h3>‘아직 아니라서요’</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="pd">PD: 원장님, 이 장부에서 제일 마음에 걸리는 메모가 뭐예요?</p><p class="line"><b class="ex">(예시)</b> 이거요. ‘지원금은 난임이어야 받는 거죠? 저희는 아직 아니라서요.’ 많은 분들이 이렇게 생각하세요. 그런데 오늘 말씀드린 검사 지원은 오히려 ‘아직 아닌 분들’을 위해 만든 거예요. 일찍 알면 선택지가 넓어지니까요. <span class="tag">원장님 경험&amp;팁</span></p><p class="pd must">PD · 촬영 필수 질문: 원장님, 지원 제도를 몰라서, 혹은 순서를 몰라서 아쉬웠던 부부를 진료실에서 보신 적 있으세요? 그럴 때 어떤 생각이 드세요?</p><p class="free">💬 원장님 실제 경험을 편하게 말씀해 주세요</p><p class="line">이 부부한테 제가 드릴 말은 하나예요. 예약은 그대로 두시고, 이번 주에 보건소부터 다녀오세요. 그게 오늘 곶간에 18만 원을 넣는 방법이에요.</p><p class="key"><span>꼭 전해 주실 한 줄</span>검사 지원은 ‘아직 아닌 분들’을 위한 것. 이번 주에 보건소부터.</p></div>
+    <div class="fb"><label for="fb-ep9-5act">수정할 부분</label>
+      <textarea id="fb-ep9-5act" data-ep="ep9" data-section="5act" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep9-s-tip">
+  <header class="sec-hd"><span class="kicker">끝</span><h3>이번 달 곶간 체크리스트</h3></header>
+  <p class="line">마지막에 카메라를 보며 하실 한마디를 하나 골라 주세요. 마음에 드는 게 없으면 ‘직접 작성하기’를 골라 원장님 말로 적어 주시면 돼요.</p>
+  <fieldset class="choices"><legend>한마디 고르기</legend><label class="choice"><input type="radio" name="tip-ep9" value="0"><span>“검사 예약 전에, 사는 곳 보건소에 먼저 신청하세요.”</span></label><label class="choice"><input type="radio" name="tip-ep9" value="1"><span>“만 20~49세면 결혼 안 해도 받을 수 있어요. 여성 최대 13만 원, 남성 최대 5만 원이에요.”</span></label><label class="choice"><input type="radio" name="tip-ep9" value="2"><span>“보건소 가신 김에 엽산도 물어보세요.”</span></label><label class="choice"><input type="radio" name="tip-ep9" value="3"><span>“지원은 ‘아직 아닌 분들’을 위해 있는 거예요. 이번 주에 보건소부터요.”</span></label>
+    <label class="choice"><input type="radio" name="tip-ep9" value="custom"><span><b>직접 작성하기</b></span></label>
+    <textarea class="tip-text" data-ep="ep9" rows="3" placeholder="원장님이 하실 한마디를 적어 주세요." hidden></textarea>
+  </fieldset>
+</section><section class="sec" id="ep9-s-pdq">
+  <header class="sec-hd"><span class="kicker">현장</span><h3>PD가 여쭤볼 수 있는 질문</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="line">대본 속 촬영 필수 질문 말고, 현장 분위기에 따라 여쭤볼 수 있어요. 빠질 수도 있어요.</p><ul class="list"><li>“원장님은 이런 지원 제도 소식을 어디서 가장 먼저 들으세요?”</li><li>“검사 결과지를 받아 온 부부에게 가장 먼저 해 주시는 말이 있으세요?”</li><li>“보건소 검사 결과를 들고 오시면, 병원에서는 그걸 어떻게 보세요?”</li></ul></div>
+    <div class="fb"><label for="fb-ep9-pdq">수정할 부분</label>
+      <textarea id="fb-ep9-pdq" data-ep="ep9" data-section="pdq" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep9-s-check">
+  <header class="sec-hd"><span class="kicker">확인 부탁</span><h3>촬영 전에 봐 주세요</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="memo-h">원장님 경험&amp;팁 (실제로 보시는 일과 맞는지)</p><ul class="list"><li><b>5막</b> ‘지원은 아직 아닌 분들을 위한 것’ — 원장님이 진료실에서 실제로 느끼시는 것과 맞는지</li></ul><p class="memo-h">팩트 체크 (의학적으로 맞는지)</p><ul class="list"><li><b>1·3막</b> 보건소 신청 전 검사는 지원 안 됨, 신청 → 검사 의뢰서 → 참여 병원 → 청구 순서 (2026년 12월 기준, 2027년 사업 안내로 다시 확인)</li><li><b>2막</b> 만 20~49세·결혼 무관, 여성 AMH·초음파 최대 13만 원, 남성 정액검사 최대 5만 원, 구간마다 1번·최대 3번</li><li><b>4막</b> 건강보험 출산당 25회(시험관 20·인공수정 5), 소득 무관 / 난임치료휴가 연 6일 중 유급 4일(2026.11.27부터)</li><li><b>참고</b> 4주차(임신준비4) 4막에도 검사비 지원이 한 줄 나와요. 이번 편은 그걸 자세히 푸는 편이에요</li></ul></div>
+    <div class="fb"><label for="fb-ep9-check">수정할 부분</label>
+      <textarea id="fb-ep9-check" data-ep="ep9" data-section="check" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep9-s-overall">
+  <header class="sec-hd"><span class="kicker">전체</span><h3>전체 의견</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="line">제목, 분위기, 길이, 전체 흐름처럼 막을 넘는 의견을 적어 주세요.</p></div>
+    <div class="fb"><label for="fb-ep9-overall">수정할 부분</label>
+      <textarea id="fb-ep9-overall" data-ep="ep9" data-section="overall" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section>
+    <section class="done" id="ep9-s-save">
+      <p class="done-t">다 보셨나요?</p>
+      <p class="done-d">적어 주신 수정사항과 고르신 한마디를 한 번에 저장해요. 저장한 뒤에도 고쳐서 다시 저장하실 수 있어요.</p>
+      <button type="button" class="save-all" data-ep="ep9"><span class="lbl">수정사항 저장하기</span></button>
+      <p class="saved-msg" role="status" aria-live="polite"></p>
+      <div class="review">
+        <p class="done-d">더 고칠 곳이 없으면 검토 완료를 눌러 주세요. 노션 '콘텐츠 짜기'의 대본 칸이 ‘완성’으로 바뀌어요.</p>
+        <button type="button" class="review-done" data-ep="ep9"><span class="lbl">검토 완료</span></button>
+        <p class="review-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </div><div class="view" id="v-ep10" hidden>
+    <a class="back" href="#">← 대본 목록</a>
+    <div class="brand">(곶간2) · 진료 기록 #010</div>
+    <h2>피곤해서 비타민 담은 아내, 결제 전에 성분표부터 더하세요</h2>
+    <p class="notice" hidden></p>
+    <nav class="toc" aria-label="바로가기"><a href="#ep10" data-jump="ep10-s-chart">차트</a><a href="#ep10" data-jump="ep10-s-opening">오프닝</a><a href="#ep10" data-jump="ep10-s-n1">차트 읽기</a><a href="#ep10" data-jump="ep10-s-1act">1막</a><a href="#ep10" data-jump="ep10-s-2act">2막</a><a href="#ep10" data-jump="ep10-s-3act">3막</a><a href="#ep10" data-jump="ep10-s-4act">4막</a><a href="#ep10" data-jump="ep10-s-5act">5막</a><a href="#ep10" data-jump="ep10-s-tip">끝 한마디</a><a href="#ep10" data-jump="ep10-s-pdq">PD 질문</a><a href="#ep10" data-jump="ep10-s-check">확인 부탁</a><a href="#ep10" data-jump="ep10-s-overall">전체</a><a href="#ep10" data-jump="ep10-s-save" class="go-save">저장하기</a></nav>
+    <section class="sec" id="ep10-s-chart">
+  <header class="sec-hd"><span class="kicker">준비</span><h3>진료 기록 #010</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="line"><b class="ex">(예시)</b> 진료 기록 #010 · 이해를 돕기 위한 가상 사례</p><table class="chart"><tr><th>나이</th><td>아내 만 34세 / 남편 만 36세</td></tr><tr><th>이벤트</th><td>임신 준비 2개월 차</td></tr><tr><th>이미 먹는 것</th><td>임신 준비 종합비타민 — 엽산 400μg, 비타민 A 포함</td></tr><tr><th>장바구니</th><td>① 고함량 비타민 B 피로회복(B6 100mg, 엽산 400μg) 39,000원 / ② 비타민 C 1,000mg 하루 2알 25,000원 / ③ 비타민 D 5,000IU 19,000원 / ④ 눈 영양제(루테인 + 비타민 A 레티놀) 32,000원 — 결제 예정 115,000원 · 가격은 예시</td></tr></table><p class="memo-h">추가 상담 메모</p><ul class="memo"><li>“임신 준비용 종합비타민은 이미 먹고 있어요.”</li><li>“요즘 너무 피곤해서 비타민을 이것저것 담았어요.”</li><li>“회사에서 모니터를 오래 봐서 눈 영양제도요.”</li><li>“하나씩은 다 몸에 좋은 거잖아요?”</li></ul></div>
+    <div class="fb"><label for="fb-ep10-chart">수정할 부분</label>
+      <textarea id="fb-ep10-chart" data-ep="ep10" data-section="chart" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep10-s-opening">
+  <header class="sec-hd"><span class="kicker">오프닝</span><h3>카메라를 보며</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="line"><b class="ex">(예시)</b> 피곤하다고 비타민 이것저것 담아 두셨죠? 결제하기 전에 잠깐만요.</p><p class="line">비타민은 하나씩 보면 다 좋아 보이는데, 몸에는 합계로 들어가요.</p><p class="line">오늘은 이 장바구니를 같이 더해 보면서, 뺄 건 빼 볼게요.</p><p class="key"><span>꼭 전해 주실 한 줄</span>비타민은 하나씩 말고 합계로.</p></div>
+    <div class="fb"><label for="fb-ep10-opening">수정할 부분</label>
+      <textarea id="fb-ep10-opening" data-ep="ep10" data-section="opening" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep10-s-n1">
+  <header class="sec-hd"><span class="kicker">차트 읽기</span><h3>차트 읽기</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="line"><b class="ex">(예시)</b> 임신 준비 2개월 차, 종합비타민은 이미 드시고 있고요.</p><p class="line">그런데 요즘 피곤해서 비타민 B, 비타민 C, 비타민 D, 눈 영양제까지 담으셨네요.</p></div>
+    <div class="fb"><label for="fb-ep10-n1">수정할 부분</label>
+      <textarea id="fb-ep10-n1" data-ep="ep10" data-section="n1" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep10-s-1act">
+  <header class="sec-hd"><span class="kicker">1막</span><h3>‘하나씩은 다 좋은 거잖아요?’</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="pd">PD: 오늘은 장바구니를 가져오셨대요.</p><p class="line"><b class="ex">(예시)</b> 여기 ‘하나씩은 다 몸에 좋은 거잖아요?’ 맞아요. 하나씩은요.</p><p class="line">그런데 몸은 하나씩 받지 않아요. 지금 드시는 종합비타민에 이걸 다 더한 합계로 받아요. 그래서 저는 새로 담은 걸 볼 때 늘 이미 먹는 것부터 옆에 놓고 봐요. <span class="tag">원장님 경험&amp;팁</span></p><p class="pd">PD: 벌써 지우시는 거예요?</p><p class="key"><span>꼭 전해 주실 한 줄</span>비타민은 하나씩 말고, 이미 먹는 것과 더한 합계로.</p></div>
+    <div class="fb"><label for="fb-ep10-1act">수정할 부분</label>
+      <textarea id="fb-ep10-1act" data-ep="ep10" data-section="1act" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep10-s-2act">
+  <header class="sec-hd"><span class="kicker">2막</span><h3>① 고함량 비타민 B</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="pd">PD: 피곤할 땐 비타민 B라던데요?</p><p class="prop">✋ 마우스로 성분표를 연다</p><p class="line"><b class="ex">(예시)</b> 성분표를 볼게요. 비타민 B6가 한 알에 100mg이에요. 우리나라 기준으로 성인은 하루 50mg을 넘기지 않는 게 좋다고 해요. 한 알에 그 두 배가 들어 있는 거죠. <span class="tag">팩트 체크</span></p><p class="line">그리고 여기 엽산 400μg이 또 있어요. 종합비타민에도 엽산이 있으니까 엽산을 두 번 드시게 되는 거고요. 이건 빼셔도 돼요.</p><p class="key"><span>꼭 전해 주실 한 줄</span>고함량 비타민 B는 B6 양부터, 엽산은 겹치는지.</p></div>
+    <div class="fb"><label for="fb-ep10-2act">수정할 부분</label>
+      <textarea id="fb-ep10-2act" data-ep="ep10" data-section="2act" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep10-s-3act">
+  <header class="sec-hd"><span class="kicker">3막</span><h3>② 비타민 C 1,000mg</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="pd">PD: 비타민 C는 많이 먹어도 다 빠져나간다던데요?</p><p class="line"><b class="ex">(예시)</b> 비타민 C도 하루 상한이 있어요. 2,000mg이요. 이건 1,000mg을 하루 두 알이니까 딱 상한이에요.</p><p class="line">그리고 비타민 C를 많이 먹는다고 임신이 더 잘 된다는 근거는 아직 없어요. 과일, 채소 드시는 걸로 충분한 분이 많아요. <span class="tag">팩트 체크</span></p><p class="pd">PD: 계산은 정확하게 하셨네요.</p><p class="key"><span>꼭 전해 주실 한 줄</span>비타민 C는 많이 먹는다고 임신에 더 좋아지지 않아요.</p></div>
+    <div class="fb"><label for="fb-ep10-3act">수정할 부분</label>
+      <textarea id="fb-ep10-3act" data-ep="ep10" data-section="3act" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep10-s-4act">
+  <header class="sec-hd"><span class="kicker">4막</span><h3>③ 비타민 D, ④ 눈 영양제</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="pd">PD: 비타민 D는 다들 부족하다던데, 이건 남겨요?</p><p class="line"><b class="ex">(예시)</b> 비타민 D는 검사해 보고 정하세요. 부족하면 그때 양을 맞춰서 드시면 돼요. 이건 하루 5,000IU인데, 우리나라 성인 하루 상한이 4,000IU예요. 검사 없이 매일 드실 양은 아니에요. 일단 빼 두고, 검사하고 다시 담으세요. <span class="tag">팩트 체크</span></p><p class="line">마지막, 눈 영양제요. 여기 비타민 A가 ‘레티놀’로 들어 있어요. 종합비타민에도 비타민 A가 있죠.</p><p class="line">임신 가능성이 있을 때는 레티놀이 많이 든 제품은 피하셔야 해요. 하나씩 보면 괜찮은 양이어도, 둘을 더하면 달라질 수 있어요. 이건 빼셔도 돼요. <span class="tag">팩트 체크</span></p><p class="key"><span>꼭 전해 주실 한 줄</span>비타민 D는 검사 보고, 비타민 A는 레티놀인지 보고 합계로.</p></div>
+    <div class="fb"><label for="fb-ep10-4act">수정할 부분</label>
+      <textarea id="fb-ep10-4act" data-ep="ep10" data-section="4act" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep10-s-5act">
+  <header class="sec-hd"><span class="kicker">5막</span><h3>‘요즘 너무 피곤해서’</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="pd">PD: 다 빠졌어요. 이제 끝이에요?</p><p class="line"><b class="ex">(예시)</b> 사실 제가 이 장바구니에서 제일 마음에 걸린 건 비타민이 아니에요. 이 말이요. ‘요즘 너무 피곤해서.’</p><p class="line">피곤함이 오래가면 비타민을 더하기 전에 원인부터 보는 게 순서예요. 빈혈이나 갑상선처럼 임신 준비 때 어차피 확인하면 좋은 것들이 있거든요. <span class="tag">팩트 체크</span></p><p class="pd must">PD · 촬영 필수 질문: 원장님은 진료실에서 환자분이 드시는 영양제를 어떻게 확인하세요? 직접 통을 가져오시라고 하세요?</p><p class="free">💬 원장님 실제 방식을 편하게 말씀해 주세요</p><p class="line">비타민은 더할수록 좋은 게 아니라, 합계가 맞아야 좋은 거예요. 오늘 뺀 돈은 곶간에 넣어 두시고요. 피곤한 이유부터 같이 찾아봐요.</p><p class="key"><span>꼭 전해 주실 한 줄</span>비타민은 더할수록 좋은 게 아니라 합계가 맞아야 좋다. 오래가는 피곤함은 원인부터.</p></div>
+    <div class="fb"><label for="fb-ep10-5act">수정할 부분</label>
+      <textarea id="fb-ep10-5act" data-ep="ep10" data-section="5act" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep10-s-tip">
+  <header class="sec-hd"><span class="kicker">끝</span><h3>결제 전 곶간 체크</h3></header>
+  <p class="line">마지막에 카메라를 보며 하실 한마디를 하나 골라 주세요. 마음에 드는 게 없으면 ‘직접 작성하기’를 골라 원장님 말로 적어 주시면 돼요.</p>
+  <fieldset class="choices"><legend>한마디 고르기</legend><label class="choice"><input type="radio" name="tip-ep10" value="0"><span>“이미 먹는 영양제 성분표를 옆에 놓고, 같은 성분은 더해 보세요.”</span></label><label class="choice"><input type="radio" name="tip-ep10" value="1"><span>“비타민 D랑 철분은 검사해 보고 정하세요.”</span></label><label class="choice"><input type="radio" name="tip-ep10" value="2"><span>“피곤함이 오래가면 비타민보다 원인부터 보세요.”</span></label><label class="choice"><input type="radio" name="tip-ep10" value="3"><span>“비타민은 더할수록 좋은 게 아니라, 합계가 맞아야 좋은 거예요.”</span></label>
+    <label class="choice"><input type="radio" name="tip-ep10" value="custom"><span><b>직접 작성하기</b></span></label>
+    <textarea class="tip-text" data-ep="ep10" rows="3" placeholder="원장님이 하실 한마디를 적어 주세요." hidden></textarea>
+  </fieldset>
+</section><section class="sec" id="ep10-s-pdq">
+  <header class="sec-hd"><span class="kicker">현장</span><h3>PD가 여쭤볼 수 있는 질문</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="line">대본 속 촬영 필수 질문 말고, 현장 분위기에 따라 여쭤볼 수 있어요. 빠질 수도 있어요.</p><ul class="list"><li>“원장님은 피곤할 때 뭘 드세요?”</li><li>“영양제 성분표에서 원장님이 제일 먼저 보는 칸은 어디예요?”</li><li>“‘이건 꼭 사세요’라고 말씀하시는 게 있다면요? 제품 이름은 편집에서 빼요”</li></ul></div>
+    <div class="fb"><label for="fb-ep10-pdq">수정할 부분</label>
+      <textarea id="fb-ep10-pdq" data-ep="ep10" data-section="pdq" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep10-s-check">
+  <header class="sec-hd"><span class="kicker">확인 부탁</span><h3>촬영 전에 봐 주세요</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="memo-h">원장님 경험&amp;팁 (실제로 보시는 일과 맞는지)</p><ul class="list"><li><b>1막</b> ‘새로 담은 건 이미 먹는 것부터 옆에 놓고 본다’ — 원장님 실제 방식과 맞는지</li></ul><p class="memo-h">팩트 체크 (의학적으로 맞는지)</p><ul class="list"><li><b>2막</b> 비타민 B6 성인 하루 상한 50mg(2025 한국인 영양소 섭취기준, 원문 확인 중) — ‘빼세요’와 ‘줄이세요’ 중 원장님 말투</li><li><b>3막</b> 비타민 C 상한 2,000mg, ‘많이 먹는다고 임신이 더 잘 된다는 근거는 없다’ 표현</li><li><b>4막</b> 비타민 D 상한 4,000IU, ‘검사 보고’ / 레티놀 하루 5,000IU 이상 금지(식약처) — 4주차와 같은 기준</li><li><b>5막</b> ‘피곤함이 오래가면 빈혈·갑상선부터’가 원장님 진료 기준과 맞는지</li><li><b>참고</b> 4주차(임신준비4)와 겹치지 않게 엽산·오메가3·코큐텐·남편 영양제는 다루지 않았어요</li></ul></div>
+    <div class="fb"><label for="fb-ep10-check">수정할 부분</label>
+      <textarea id="fb-ep10-check" data-ep="ep10" data-section="check" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section><section class="sec" id="ep10-s-overall">
+  <header class="sec-hd"><span class="kicker">전체</span><h3>전체 의견</h3></header>
+  <div class="sec-body">
+    <div class="script"><p class="line">제목, 분위기, 길이, 전체 흐름처럼 막을 넘는 의견을 적어 주세요.</p></div>
+    <div class="fb"><label for="fb-ep10-overall">수정할 부분</label>
+      <textarea id="fb-ep10-overall" data-ep="ep10" data-section="overall" rows="5" placeholder="고칠 말, 빼고 싶은 문장, 원장님 말투로 바꾼 표현 등을 적어 주세요. 없으면 비워 두셔도 돼요."></textarea></div>
+  </div>
+</section>
+    <section class="done" id="ep10-s-save">
+      <p class="done-t">다 보셨나요?</p>
+      <p class="done-d">적어 주신 수정사항과 고르신 한마디를 한 번에 저장해요. 저장한 뒤에도 고쳐서 다시 저장하실 수 있어요.</p>
+      <button type="button" class="save-all" data-ep="ep10"><span class="lbl">수정사항 저장하기</span></button>
+      <p class="saved-msg" role="status" aria-live="polite"></p>
+      <div class="review">
+        <p class="done-d">더 고칠 곳이 없으면 검토 완료를 눌러 주세요. 노션 '콘텐츠 짜기'의 대본 칸이 ‘완성’으로 바뀌어요.</p>
+        <button type="button" class="review-done" data-ep="ep10"><span class="lbl">검토 완료</span></button>
+        <p class="review-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </div><div class="view" id="v-ep5" hidden>
     <a class="back" href="#">← 대본 목록</a>
     <div class="brand">(임신준비4) · 진료 기록 #005</div>
     <h2>엽산은 챙긴 신혼부부, 그다음은 검사·예방접종·치과예요</h2>
@@ -194,6 +409,11 @@ textarea:focus-visible { outline:none; border-color:var(--point); }
       <p class="done-d">적어 주신 수정사항과 고르신 한마디를 한 번에 저장해요. 저장한 뒤에도 고쳐서 다시 저장하실 수 있어요.</p>
       <button type="button" class="save-all" data-ep="ep5"><span class="lbl">수정사항 저장하기</span></button>
       <p class="saved-msg" role="status" aria-live="polite"></p>
+      <div class="review">
+        <p class="done-d">더 고칠 곳이 없으면 검토 완료를 눌러 주세요. 노션 '콘텐츠 짜기'의 대본 칸이 ‘완성’으로 바뀌어요.</p>
+        <button type="button" class="review-done" data-ep="ep5"><span class="lbl">검토 완료</span></button>
+        <p class="review-msg" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </div><div class="view" id="v-ep6" hidden>
     <a class="back" href="#">← 대본 목록</a>
@@ -291,6 +511,11 @@ textarea:focus-visible { outline:none; border-color:var(--point); }
       <p class="done-d">적어 주신 수정사항과 고르신 한마디를 한 번에 저장해요. 저장한 뒤에도 고쳐서 다시 저장하실 수 있어요.</p>
       <button type="button" class="save-all" data-ep="ep6"><span class="lbl">수정사항 저장하기</span></button>
       <p class="saved-msg" role="status" aria-live="polite"></p>
+      <div class="review">
+        <p class="done-d">더 고칠 곳이 없으면 검토 완료를 눌러 주세요. 노션 '콘텐츠 짜기'의 대본 칸이 ‘완성’으로 바뀌어요.</p>
+        <button type="button" class="review-done" data-ep="ep6"><span class="lbl">검토 완료</span></button>
+        <p class="review-msg" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </div><div class="view" id="v-ep7" hidden>
     <a class="back" href="#">← 대본 목록</a>
@@ -388,6 +613,11 @@ textarea:focus-visible { outline:none; border-color:var(--point); }
       <p class="done-d">적어 주신 수정사항과 고르신 한마디를 한 번에 저장해요. 저장한 뒤에도 고쳐서 다시 저장하실 수 있어요.</p>
       <button type="button" class="save-all" data-ep="ep7"><span class="lbl">수정사항 저장하기</span></button>
       <p class="saved-msg" role="status" aria-live="polite"></p>
+      <div class="review">
+        <p class="done-d">더 고칠 곳이 없으면 검토 완료를 눌러 주세요. 노션 '콘텐츠 짜기'의 대본 칸이 ‘완성’으로 바뀌어요.</p>
+        <button type="button" class="review-done" data-ep="ep7"><span class="lbl">검토 완료</span></button>
+        <p class="review-msg" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </div><div class="view" id="v-ep8" hidden>
     <a class="back" href="#">← 대본 목록</a>
@@ -478,6 +708,11 @@ textarea:focus-visible { outline:none; border-color:var(--point); }
       <p class="done-d">적어 주신 수정사항과 고르신 한마디를 한 번에 저장해요. 저장한 뒤에도 고쳐서 다시 저장하실 수 있어요.</p>
       <button type="button" class="save-all" data-ep="ep8"><span class="lbl">수정사항 저장하기</span></button>
       <p class="saved-msg" role="status" aria-live="polite"></p>
+      <div class="review">
+        <p class="done-d">더 고칠 곳이 없으면 검토 완료를 눌러 주세요. 노션 '콘텐츠 짜기'의 대본 칸이 ‘완성’으로 바뀌어요.</p>
+        <button type="button" class="review-done" data-ep="ep8"><span class="lbl">검토 완료</span></button>
+        <p class="review-msg" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </div><div class="view" id="v-ep1" hidden>
     <a class="back" href="#">← 대본 목록</a>
@@ -575,6 +810,11 @@ textarea:focus-visible { outline:none; border-color:var(--point); }
       <p class="done-d">적어 주신 수정사항과 고르신 한마디를 한 번에 저장해요. 저장한 뒤에도 고쳐서 다시 저장하실 수 있어요.</p>
       <button type="button" class="save-all" data-ep="ep1"><span class="lbl">수정사항 저장하기</span></button>
       <p class="saved-msg" role="status" aria-live="polite"></p>
+      <div class="review">
+        <p class="done-d">더 고칠 곳이 없으면 검토 완료를 눌러 주세요. 노션 '콘텐츠 짜기'의 대본 칸이 ‘완성’으로 바뀌어요.</p>
+        <button type="button" class="review-done" data-ep="ep1"><span class="lbl">검토 완료</span></button>
+        <p class="review-msg" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </div><div class="view" id="v-ep2" hidden>
     <a class="back" href="#">← 대본 목록</a>
@@ -672,6 +912,11 @@ textarea:focus-visible { outline:none; border-color:var(--point); }
       <p class="done-d">적어 주신 수정사항과 고르신 한마디를 한 번에 저장해요. 저장한 뒤에도 고쳐서 다시 저장하실 수 있어요.</p>
       <button type="button" class="save-all" data-ep="ep2"><span class="lbl">수정사항 저장하기</span></button>
       <p class="saved-msg" role="status" aria-live="polite"></p>
+      <div class="review">
+        <p class="done-d">더 고칠 곳이 없으면 검토 완료를 눌러 주세요. 노션 '콘텐츠 짜기'의 대본 칸이 ‘완성’으로 바뀌어요.</p>
+        <button type="button" class="review-done" data-ep="ep2"><span class="lbl">검토 완료</span></button>
+        <p class="review-msg" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </div><div class="view" id="v-ep3" hidden>
     <a class="back" href="#">← 대본 목록</a>
@@ -769,6 +1014,11 @@ textarea:focus-visible { outline:none; border-color:var(--point); }
       <p class="done-d">적어 주신 수정사항과 고르신 한마디를 한 번에 저장해요. 저장한 뒤에도 고쳐서 다시 저장하실 수 있어요.</p>
       <button type="button" class="save-all" data-ep="ep3"><span class="lbl">수정사항 저장하기</span></button>
       <p class="saved-msg" role="status" aria-live="polite"></p>
+      <div class="review">
+        <p class="done-d">더 고칠 곳이 없으면 검토 완료를 눌러 주세요. 노션 '콘텐츠 짜기'의 대본 칸이 ‘완성’으로 바뀌어요.</p>
+        <button type="button" class="review-done" data-ep="ep3"><span class="lbl">검토 완료</span></button>
+        <p class="review-msg" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </div><div class="view" id="v-ep4" hidden>
     <a class="back" href="#">← 대본 목록</a>
@@ -859,12 +1109,17 @@ textarea:focus-visible { outline:none; border-color:var(--point); }
       <p class="done-d">적어 주신 수정사항과 고르신 한마디를 한 번에 저장해요. 저장한 뒤에도 고쳐서 다시 저장하실 수 있어요.</p>
       <button type="button" class="save-all" data-ep="ep4"><span class="lbl">수정사항 저장하기</span></button>
       <p class="saved-msg" role="status" aria-live="polite"></p>
+      <div class="review">
+        <p class="done-d">더 고칠 곳이 없으면 검토 완료를 눌러 주세요. 노션 '콘텐츠 짜기'의 대본 칸이 ‘완성’으로 바뀌어요.</p>
+        <button type="button" class="review-done" data-ep="ep4"><span class="lbl">검토 완료</span></button>
+        <p class="review-msg" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </div>
 </div>
 <script>
 const API = "https://script.google.com/macros/s/AKfycbxfRlzuhHHnee2iJ8PZktf9dA-MKz68Wo8Dto-2SMKIE8hYzU_86lTTjzar-uhrEjwn/exec";
-const META = {"ep5": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "5act", "6act", "7act", "tip", "pdq", "check", "overall"], "tips": ["엽산은 비싼 것보다 일반 엽산, 많이보다 겹치지 않게요.", "피임 끊기 전에, 두 분이 같이 검사부터. 신청은 보건소가 먼저예요.", "풍진·수두 항체가 없으면 임신 전에 맞고, 한 달은 피임하세요.", "임신 준비는 장바구니보다 달력이 먼저예요."]}, "ep6": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "5act", "tip", "pdq", "check", "overall"], "tips": ["커피는 하루 한두 잔이면 끊지 않아도 돼요.", "술은 임신 확인 뒤가 아니라, 시도할 때부터예요.", "탈모약은 먹는 남편보다 만지는 아내가 조심할 게 있어요. 쪼갠 알약은 아내가 만지지 마세요.", "임신 준비는 금지 목록보다, 두 분 약통을 같이 열어 보는 데서 시작해요."]}, "ep7": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "5act", "tip", "pdq", "check", "overall"], "tips": ["생리가 불규칙하면 1년을 기다리지 마세요. 날짜보다 배란 확인이 먼저예요.", "‘원래 불규칙했어요’와 ‘괜찮아요’는 달라요. 35일보다 길거나 1년에 8번이 안 되면 확인해 보세요.", "배란테스트기가 여러 날 진하게 나오면, 테스트기를 더 사기보다 진료를 보세요.", "다낭성 난소증후군은 흔해요. 그리고 다낭성이어도 임신할 수 있어요."]}, "ep8": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "tip", "pdq", "check", "overall"], "tips": ["인공수정은 몸 안에서, 시험관은 몸 밖에서 만나요. 무엇이 다른지 알면 순서가 보여요.", "나이는 서두를 이유가 될 수는 있어요. 그래도 순서는 두 분에게 맞게 정해요.", "숫자가 높은 시술보다, 지금 두 분에게 맞는 시술이 먼저예요."]}, "ep1": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "5act", "tip", "pdq", "check", "overall"], "tips": ["배란일 하루에 올인하지 마세요. 가임기는 약 6일이고, 그중 배란 전 이틀이 가장 좋아요.", "날짜보다 리듬이에요. 가임기엔 하루 이틀 간격, 날짜를 모르겠으면 일주일에 두세 번이면 충분해요.", "앱 날짜는 예상일이에요. 하루만 보지 마시고, 날짜가 궁금하면 배란테스트기로 몸의 신호를 보세요.", "꼭 매일이 아니어도 괜찮아요. 가임기엔 하루 이틀 간격이면 충분해요."]}, "ep2": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "5act", "tip", "pdq", "check", "overall"], "tips": ["자녀계획표에는 출산 날짜보다 확인할 때를 적으세요. 만 35세 이상이면 6개월이에요.", "출산 뒤 다음 임신까지 6개월은 넘기고, 1년 반이 안 되면 상담해서 정하세요.", "수유 중이라고 임신이 안 되는 건 아니에요. 세 가지 조건이 모두 맞을 때만이에요.", "엽산은 준비할 때부터, 남편 준비는 두세 달 전부터 같이요."]}, "ep3": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "5act", "tip", "pdq", "check", "overall"], "tips": ["AMH는 남은 난자 개수를 대략 보는 숫자예요. 이 숫자 하나로 자연임신이 어렵다고 판단하지 않아요.", "‘난소 나이’는 평균과 비교한 대략값이에요. 내 난소가 그 나이라는 뜻은 아니에요.", "AMH가 낮게 나왔다면 겁먹고 미루기보다, 기한을 정하고 지금 시작하세요.", "시도하는 방법은 다른 부부와 같아요. 가임기에 하루 이틀 간격으로요."]}, "ep4": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "tip", "pdq", "check", "overall"], "tips": ["기다리는 것과 준비하는 것, 같이 할 수 있어요.", "병원에 온다고 난임이 되는 게 아니에요. 확인하러 오시는 거예요.", "만 35세가 넘었다면 6개월. 늦은 게 아니라 확인할 때예요."]}};
+const META = {"ep9": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "5act", "tip", "pdq", "check", "overall"], "tips": ["검사 예약 전에, 사는 곳 보건소에 먼저 신청하세요.", "만 20~49세면 결혼 안 해도 받을 수 있어요. 여성 최대 13만 원, 남성 최대 5만 원이에요.", "보건소 가신 김에 엽산도 물어보세요.", "지원은 ‘아직 아닌 분들’을 위해 있는 거예요. 이번 주에 보건소부터요."]}, "ep10": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "5act", "tip", "pdq", "check", "overall"], "tips": ["이미 먹는 영양제 성분표를 옆에 놓고, 같은 성분은 더해 보세요.", "비타민 D랑 철분은 검사해 보고 정하세요.", "피곤함이 오래가면 비타민보다 원인부터 보세요.", "비타민은 더할수록 좋은 게 아니라, 합계가 맞아야 좋은 거예요."]}, "ep5": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "5act", "6act", "7act", "tip", "pdq", "check", "overall"], "tips": ["엽산은 비싼 것보다 일반 엽산, 많이보다 겹치지 않게요.", "피임 끊기 전에, 두 분이 같이 검사부터. 신청은 보건소가 먼저예요.", "풍진·수두 항체가 없으면 임신 전에 맞고, 한 달은 피임하세요.", "임신 준비는 장바구니보다 달력이 먼저예요."]}, "ep6": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "5act", "tip", "pdq", "check", "overall"], "tips": ["커피는 하루 한두 잔이면 끊지 않아도 돼요.", "술은 임신 확인 뒤가 아니라, 시도할 때부터예요.", "탈모약은 먹는 남편보다 만지는 아내가 조심할 게 있어요. 쪼갠 알약은 아내가 만지지 마세요.", "임신 준비는 금지 목록보다, 두 분 약통을 같이 열어 보는 데서 시작해요."]}, "ep7": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "5act", "tip", "pdq", "check", "overall"], "tips": ["생리가 불규칙하면 1년을 기다리지 마세요. 날짜보다 배란 확인이 먼저예요.", "‘원래 불규칙했어요’와 ‘괜찮아요’는 달라요. 35일보다 길거나 1년에 8번이 안 되면 확인해 보세요.", "배란테스트기가 여러 날 진하게 나오면, 테스트기를 더 사기보다 진료를 보세요.", "다낭성 난소증후군은 흔해요. 그리고 다낭성이어도 임신할 수 있어요."]}, "ep8": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "tip", "pdq", "check", "overall"], "tips": ["인공수정은 몸 안에서, 시험관은 몸 밖에서 만나요. 무엇이 다른지 알면 순서가 보여요.", "나이는 서두를 이유가 될 수는 있어요. 그래도 순서는 두 분에게 맞게 정해요.", "숫자가 높은 시술보다, 지금 두 분에게 맞는 시술이 먼저예요."]}, "ep1": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "5act", "tip", "pdq", "check", "overall"], "tips": ["배란일 하루에 올인하지 마세요. 가임기는 약 6일이고, 그중 배란 전 이틀이 가장 좋아요.", "날짜보다 리듬이에요. 가임기엔 하루 이틀 간격, 날짜를 모르겠으면 일주일에 두세 번이면 충분해요.", "앱 날짜는 예상일이에요. 하루만 보지 마시고, 날짜가 궁금하면 배란테스트기로 몸의 신호를 보세요.", "꼭 매일이 아니어도 괜찮아요. 가임기엔 하루 이틀 간격이면 충분해요."]}, "ep2": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "5act", "tip", "pdq", "check", "overall"], "tips": ["자녀계획표에는 출산 날짜보다 확인할 때를 적으세요. 만 35세 이상이면 6개월이에요.", "출산 뒤 다음 임신까지 6개월은 넘기고, 1년 반이 안 되면 상담해서 정하세요.", "수유 중이라고 임신이 안 되는 건 아니에요. 세 가지 조건이 모두 맞을 때만이에요.", "엽산은 준비할 때부터, 남편 준비는 두세 달 전부터 같이요."]}, "ep3": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "5act", "tip", "pdq", "check", "overall"], "tips": ["AMH는 남은 난자 개수를 대략 보는 숫자예요. 이 숫자 하나로 자연임신이 어렵다고 판단하지 않아요.", "‘난소 나이’는 평균과 비교한 대략값이에요. 내 난소가 그 나이라는 뜻은 아니에요.", "AMH가 낮게 나왔다면 겁먹고 미루기보다, 기한을 정하고 지금 시작하세요.", "시도하는 방법은 다른 부부와 같아요. 가임기에 하루 이틀 간격으로요."]}, "ep4": {"sids": ["chart", "opening", "n1", "1act", "2act", "3act", "4act", "tip", "pdq", "check", "overall"], "tips": ["기다리는 것과 준비하는 것, 같이 할 수 있어요.", "병원에 온다고 난임이 되는 게 아니에요. 확인하러 오시는 거예요.", "만 35세가 넘었다면 6개월. 늦은 게 아니라 확인할 때예요."]}};
 const saved = {};
 for (const ep in META) saved[ep] = {};
 function $(s, r) { return (r || document).querySelector(s); }
@@ -874,11 +1129,22 @@ function wd(ep, sid, v) { try { v ? localStorage.setItem(dk(ep, sid), v) : local
 function fmt(iso) { const d = new Date(iso); if (isNaN(d)) return ""; return (d.getMonth()+1) + "월 " + d.getDate() + "일 " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); }
 function view(ep) { return document.getElementById("v-" + ep); }
 function notice(t) { document.querySelectorAll(".notice").forEach(n => { n.textContent = t; n.hidden = !t; }); }
+function isDone(ep) { const s = saved[ep].done; return !!(s && String(s.text || "").trim()); }
+function reviewBtn(ep) {
+  const b = $(".review-done", view(ep)); if (!b) return;
+  const d = isDone(ep);
+  b.classList.toggle("ok", d);
+  $(".lbl", b).textContent = d ? "검토 완료됨 · 다시 고치려면 누르기" : "검토 완료";
+}
 function has(ep, sid) { const s = saved[ep][sid]; return !!(s && String(s.text || "").trim()); }
 function counts() {
   for (const ep in META) {
     const n = META[ep].sids.filter(s => has(ep, s)).length;
-    document.getElementById(ep + "-count").textContent = n ? "수정사항 " + n + "곳 저장됨" : "검토 전";
+    const d = isDone(ep);
+    const el = document.getElementById(ep + "-count");
+    el.textContent = d ? "✓ 검토 완료 · " + fmt(saved[ep].done.updatedAt) : (n ? "수정사항 " + n + "곳 저장됨" : "검토 전");
+    el.classList.toggle("is-done", d);
+    reviewBtn(ep);
     for (const sid of META[ep].sids) { const a = $('.toc a[data-jump="' + ep + "-s-" + sid + '"]'); if (a) a.classList.toggle("has", has(ep, sid)); }
   }
 }
@@ -909,7 +1175,7 @@ function label(ep, t) { $(".lbl", btn(ep)).textContent = t; }
 function unsaved(ep) { const b = btn(ep); if (b.classList.contains("ok")) { b.classList.remove("ok"); label(ep, "수정사항 저장하기"); say(ep, "저장하지 않은 수정사항이 있어요"); } }
 
 document.addEventListener("change", e => {
-  const m = /^tip-(ep\d)$/.exec(e.target.name || ""); if (!m) return;
+  const m = /^tip-(ep\d+)$/.exec(e.target.name || ""); if (!m) return;
   const ep = m[1], ta = $('.tip-text[data-ep="' + ep + '"]');
   ta.hidden = e.target.value !== "custom"; if (!ta.hidden) ta.focus();
   const v = tipValue(ep); try { if (v) localStorage.setItem(dk(ep, "tip"), JSON.stringify(v)); } catch (err) {}
@@ -948,6 +1214,24 @@ document.addEventListener("click", async e => {
     b.classList.add("ok"); label(ep, "저장되었습니다"); say(ep, "저장되었습니다 · " + fmt(j.savedAt) + " · " + items.length + "곳");
   } catch (err) {
     label(ep, "다시 저장하기"); say(ep, "저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요. 적은 내용은 이 기기에 남아 있어요.", true);
+  } finally { b.classList.remove("busy"); b.disabled = false; counts(); }
+});
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".review-done"); if (!b) return;
+  const ep = b.dataset.ep, m = $(".review-msg", view(ep));
+  const undo = isDone(ep);
+  const items = pending(ep);
+  items.push({ section: "done", text: undo ? "" : "검토 완료" });
+  b.disabled = true; b.classList.add("busy"); m.textContent = ""; m.className = "review-msg";
+  try {
+    const r = await fetch(API, { method: "POST", body: JSON.stringify({ ep, items }) });
+    const j = await r.json(); if (!j.ok) throw new Error(j.error || "save_failed");
+    for (const it of items) { saved[ep][it.section] = Object.assign({}, it, { updatedAt: j.savedAt }); if (it.section !== "done") wd(ep, it.section, ""); }
+    m.textContent = undo ? "검토 완료를 취소했어요. 고친 뒤 다시 눌러 주세요." : "검토 완료로 저장했어요 · " + fmt(j.savedAt);
+    if (items.length > 1) { const sb = btn(ep); sb.classList.add("ok"); label(ep, "저장되었습니다"); }
+  } catch (err) {
+    m.textContent = "저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요."; m.className = "review-msg err";
   } finally { b.classList.remove("busy"); b.disabled = false; counts(); }
 });
 
