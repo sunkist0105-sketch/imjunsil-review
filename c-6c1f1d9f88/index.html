@@ -3,79 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <title>원장님 댓글함</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root { --bg:#F1F0EC; --surface:#FAF9F6; --line:#DEDCD6; --ink:#33332F; --muted:#7A7872; --char:#3A3A36;
-  --point:#C8E64A; --olive:#5E7A35; --warn:#A4583A; --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif; }
-@media (prefers-color-scheme: dark) { :root { --bg:#1F1F1D; --surface:#282826; --line:#3B3B37; --ink:#E4E2DC; --muted:#A09E97; --char:#34342F; --olive:#B5CF5A; --warn:#E0A07E; color-scheme:dark; } }
+/* 261218 화이트 테마: 흰 바탕 + 먹색 글자, 라임은 포인트만 */
+:root { --bg:#FFFFFF; --soft:#F6F6F3; --line:#E7E6E1; --ink:#2B2B28; --muted:#85837C; --olive:#5E7A35; --point:#C8E64A; --warn:#B0603E;
+  --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif; color-scheme:light; }
 * { box-sizing:border-box; } html, body { margin:0; }
 body { background:var(--bg); color:var(--ink); font-family:var(--font); font-size:20px; line-height:1.7; word-break:keep-all; -webkit-font-smoothing:antialiased; }
-.wrap { max-width:820px; margin:0 auto; padding:24px 18px 80px; }
-.hero { background:var(--char); color:#EEECE6; border-radius:20px; padding:30px 30px; margin-bottom:22px; }
-h1 { font-size:38px; font-weight:900; letter-spacing:-.03em; line-height:1.25; margin:0 0 6px; }
-h1 mark { background:none; color:var(--point); }
-.hero p { margin:0; color:#B9B7B0; font-size:19px; }
-.count { margin:0 0 16px; font-weight:700; color:var(--muted); font-size:18px; }
-.cmt { background:var(--surface); border:1.5px solid var(--line); border-radius:18px; padding:22px 24px; margin-bottom:22px; }
+.wrap { max-width:760px; margin:0 auto; padding:48px 20px 96px; }
+.hero { margin-bottom:34px; }
+.brand { margin:0 0 10px; font-size:16px; font-weight:700; color:var(--muted); letter-spacing:.02em; }
+h1 { font-size:40px; font-weight:900; letter-spacing:-.035em; line-height:1.25; margin:0 0 12px; }
+h1 mark { background:linear-gradient(transparent 62%, var(--point) 62%, var(--point) 92%, transparent 92%); color:inherit; padding:0 2px; }
+.hero p { margin:0; color:var(--muted); font-size:19px; }
+.count { display:flex; align-items:center; gap:12px; margin:0 0 18px; font-size:17px; font-weight:700; color:var(--muted); }
+.bar { flex:1; height:6px; background:var(--soft); border-radius:3px; overflow:hidden; }
+.bar i { display:block; height:100%; width:0; background:var(--olive); transition:width .3s; }
+.cmt { background:var(--bg); border:1.5px solid var(--line); border-radius:22px; margin-bottom:26px; overflow:hidden; box-shadow:0 2px 14px rgba(40,40,36,.05); }
 .cmt.done { border-color:var(--olive); }
-.hd { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-bottom:12px; }
-.pf, .lock { font-size:15px; font-weight:700; border-radius:6px; padding:0 9px; line-height:1.7; }
-.pf { background:var(--char); color:#EEECE6; }
-.lock { border:1.5px solid var(--warn); color:var(--warn); }
-.who { font-size:22px; font-weight:800; }
+.top { background:var(--soft); padding:22px 26px 20px; }
+.bottom { padding:20px 26px 22px; }
+.hd { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+.tags { display:flex; gap:6px; flex-wrap:wrap; }
+.pf, .lock { font-size:14px; font-weight:700; border-radius:6px; padding:1px 9px; line-height:1.6; }
+.pf { background:var(--ink); color:#fff; }
+.lock { background:#fff; border:1.5px solid var(--warn); color:var(--warn); }
+.st { margin-left:auto; font-size:14px; font-weight:800; color:var(--muted); border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:1px 12px; }
+.cmt.done .st { color:#fff; background:var(--olive); border-color:var(--olive); }
+.who { margin:0 0 10px; display:flex; align-items:baseline; gap:10px; }
+.who b { font-size:22px; font-weight:800; }
 .dt { color:var(--muted); font-size:16px; }
-.st { margin-left:auto; font-size:16px; font-weight:800; color:var(--olive); }
-.orig { margin:0 0 14px; padding:14px 18px; border-left:4px solid var(--line); background:var(--bg); border-radius:8px; font-size:19px; }
-.sum { margin:0 0 12px; padding:14px 18px; border-left:4px solid var(--warn); background:var(--bg); border-radius:8px; font-size:19px; }
-.sum span { display:block; font-size:15px; font-weight:700; color:var(--warn); }
-.go { display:inline-block; margin:0 0 14px; font-size:18px; font-weight:800; color:var(--ink); text-decoration:underline; text-decoration-color:var(--point); text-decoration-thickness:3px; text-underline-offset:4px; }
-.alert { margin:0 0 14px; color:var(--warn); font-weight:700; font-size:18px; }
-.lb { display:block; font-size:17px; font-weight:700; color:var(--muted); margin-bottom:6px; }
-.picks { display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:16px; color:var(--muted); font-weight:700; }
-.pick { font:inherit; font-size:16px; font-weight:700; color:var(--ink); background:transparent; border:1.5px solid var(--line); border-radius:999px; padding:2px 14px; cursor:pointer; }
-.pick.on { border-color:var(--olive); color:var(--olive); }
-textarea { width:100%; min-height:130px; resize:vertical; font:inherit; font-size:20px; color:var(--ink); background:var(--bg); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; }
-.btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
-.btns button { font:inherit; font-size:19px; font-weight:800; border-radius:14px; padding:12px 26px; cursor:pointer; }
-.ok { background:var(--char); color:#EEECE6; border:0; }
-.ok.saved { background:var(--olive); color:#fff; }
-.skip { background:transparent; color:var(--muted); border:1.5px solid var(--line); }
+.orig { margin:0 0 12px; font-size:19px; color:var(--ink); }
+.sum { margin:0 0 12px; font-size:19px; }
+.sum span { display:block; margin-bottom:2px; font-size:14px; font-weight:800; color:var(--warn); }
+.go { display:inline-block; font-size:17px; font-weight:800; color:var(--ink); text-decoration:underline; text-decoration-color:var(--point); text-decoration-thickness:3px; text-underline-offset:5px; }
+.alert { margin:0 0 16px; padding:10px 14px; background:#FBF3EE; border-radius:10px; color:var(--warn); font-weight:700; font-size:17px; }
+.lbrow { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.lb { font-size:17px; font-weight:800; }
+.picks { display:inline-flex; background:var(--soft); border-radius:10px; padding:3px; }
+.pick { font:inherit; font-size:15px; font-weight:700; color:var(--muted); background:transparent; border:0; border-radius:8px; padding:3px 16px; cursor:pointer; }
+.pick.on { background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(40,40,36,.12); }
+textarea { display:block; width:100%; min-height:150px; resize:vertical; font:inherit; font-size:20px; line-height:1.7; color:var(--ink); background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:14px 16px; }
+textarea:focus { outline:none; border-color:var(--olive); box-shadow:0 0 0 3px rgba(200,230,74,.35); }
+.btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+.btns button { font:inherit; font-size:18px; font-weight:800; border-radius:12px; padding:12px 24px; cursor:pointer; }
+.ok { flex:1; background:var(--ink); color:#fff; border:0; }
+.ok.saved { background:var(--olive); }
+.skip { background:#fff; color:var(--muted); border:1.5px solid var(--line); }
 button:disabled { opacity:.5; }
-.msg { min-height:1.4em; margin:10px 0 0; font-weight:700; color:var(--olive); font-size:17px; }
+.msg { min-height:1.4em; margin:10px 0 0; font-weight:700; color:var(--olive); font-size:16px; }
 .msg.err { color:var(--warn); }
+@media (max-width:560px) { .wrap { padding-top:32px; } h1 { font-size:34px; } .top, .bottom { padding-left:18px; padding-right:18px; } .ok { flex-basis:100%; } .skip { flex:1; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hero"><h1>원장님 <mark>댓글함</mark></h1><p>답변 초안을 고치거나 그대로 두고 [이대로 확인]을 눌러 주세요. 다는 건 저희가 할게요.</p></header>
-  <p class="count"></p>
+  <header class="hero"><p class="brand">김세정의 임신준비실</p><h1>원장님 <mark>댓글함</mark></h1><p>답변 초안을 고치거나 그대로 두고 [이대로 확인]을 눌러 주세요. 다는 건 저희가 할게요.</p></header>
+  <div class="count"><span class="cn"></span><span class="bar"><i></i></span></div>
   <article class="cmt" id="n261218-1" data-id="n261218-1">
-  <header class="hd"><span class="pf">블로그</span><span class="lock">비밀댓글</span><b class="who">윤**</b><span class="dt">2026.12.11</span><span class="st" data-id="n261218-1"></span></header>
-  <div class="sum"><span>요약</span>오랜 기간 난임 치료를 받아 왔고, 지금 다니는 병원에서도 어렵다는 얘기를 들은 분이에요. 아직 포기하고 싶지 않다며, 원장님께 초진을 받으러 가도 되는지 조심스럽게 묻는 비밀댓글이에요. 자세한 내용(병력·수치)은 아래 버튼으로 블로그에서 직접 봐 주세요.</div><a class="go" href="https://blog.naver.com/snyou_dr/224510234212" target="_blank" rel="noopener">블로그에서 원문 보기 →</a>
-  <p class="alert">진료를 받아도 되는지 묻는 댓글이라 원장님이 꼭 직접 판단해 주세요. 비밀댓글로 답합니다.</p>
-  <label class="lb" for="t-n261218-1">원장님 답변</label>
-  <div class="picks"><span>초안 고르기</span><button type="button" class="pick" data-id="n261218-1" data-i="0">A안</button><button type="button" class="pick" data-id="n261218-1" data-i="1">B안</button></div>
-  <textarea id="t-n261218-1" data-id="n261218-1">용기 내서 남겨 주셔서 고마워요. 그동안 얼마나 애쓰셨을지 글에서 다 느껴져요. 수치만으로 다 정해지는 건 아니라서, 지금 상태를 직접 보고 같이 얘기해 보고 싶어요. 편하실 때 초진으로 오세요.</textarea>
-  <div class="btns">
-    <button type="button" class="ok" data-id="n261218-1">이대로 확인</button>
-    <button type="button" class="skip" data-id="n261218-1">답하지 않기</button>
+  <div class="top">
+    <header class="hd"><div class="tags"><span class="pf">블로그</span><span class="lock">비밀댓글</span></div><span class="st" data-id="n261218-1">확인 전</span></header>
+    <p class="who"><b>윤**</b><span class="dt">2026.12.11</span></p>
+    <div class="sum"><span>요약</span>오랜 기간 난임 치료를 받아 왔고, 지금 다니는 병원에서도 어렵다는 얘기를 들은 분이에요. 아직 포기하고 싶지 않다며, 원장님께 초진을 받으러 가도 되는지 조심스럽게 묻는 비밀댓글이에요. 자세한 내용(병력·수치)은 아래 버튼으로 블로그에서 직접 봐 주세요.</div><a class="go" href="https://blog.naver.com/snyou_dr/224510234212" target="_blank" rel="noopener">블로그에서 원문 보기 →</a>
   </div>
-  <p class="msg" data-id="n261218-1"></p>
+  <div class="bottom">
+    <p class="alert">진료를 받아도 되는지 묻는 댓글이라 원장님이 꼭 직접 판단해 주세요. 비밀댓글로 답합니다.</p>
+    <div class="lbrow"><label class="lb" for="t-n261218-1">원장님 답변</label><div class="picks"><button type="button" class="pick" data-id="n261218-1" data-i="0">A안</button><button type="button" class="pick" data-id="n261218-1" data-i="1">B안</button></div></div>
+    <textarea id="t-n261218-1" data-id="n261218-1">용기 내서 남겨 주셔서 고마워요. 그동안 얼마나 애쓰셨을지 글에서 다 느껴져요. 수치만으로 다 정해지는 건 아니라서, 지금 상태를 직접 보고 같이 얘기해 보고 싶어요. 편하실 때 초진으로 오세요.</textarea>
+    <div class="btns">
+      <button type="button" class="ok" data-id="n261218-1">이대로 확인</button>
+      <button type="button" class="skip" data-id="n261218-1">답하지 않기</button>
+    </div>
+    <p class="msg" data-id="n261218-1"></p>
+  </div>
 </article>
 <article class="cmt" id="n261218-2" data-id="n261218-2">
-  <header class="hd"><span class="pf">블로그</span><b class="who">뷰티졸리</b><span class="dt">2026.12.16</span><span class="st" data-id="n261218-2"></span></header>
-  <blockquote class="orig">저는 집에가서 남편 잡고 울었습니다.<br>준비하는 시간이 짧을수 있겠구나 싶어서요 ~<br>예상보다 적은 숫자에 놀랐다가 슬펐다가 빨리 준비해야 겠구나 그런 생각이 들었어요</blockquote><a class="go" href="https://blog.naver.com/snyou_dr/224510234212" target="_blank" rel="noopener">블로그에서 원문 보기 →</a>
-  
-  <label class="lb" for="t-n261218-2">원장님 답변</label>
-  <div class="picks"><span>초안 고르기</span><button type="button" class="pick" data-id="n261218-2" data-i="0">A안</button><button type="button" class="pick" data-id="n261218-2" data-i="1">B안</button></div>
-  <textarea id="t-n261218-2" data-id="n261218-2">마음 나눠 주셔서 고마워요. 놀라고 속상하셨을 텐데, 지금 알게 된 것도 준비의 시작이에요. 남편분이랑 같이 하나씩 해 봐요!</textarea>
-  <div class="btns">
-    <button type="button" class="ok" data-id="n261218-2">이대로 확인</button>
-    <button type="button" class="skip" data-id="n261218-2">답하지 않기</button>
+  <div class="top">
+    <header class="hd"><div class="tags"><span class="pf">블로그</span></div><span class="st" data-id="n261218-2">확인 전</span></header>
+    <p class="who"><b>뷰티졸리</b><span class="dt">2026.12.16</span></p>
+    <blockquote class="orig">저는 집에가서 남편 잡고 울었습니다.<br>준비하는 시간이 짧을수 있겠구나 싶어서요 ~<br>예상보다 적은 숫자에 놀랐다가 슬펐다가 빨리 준비해야 겠구나 그런 생각이 들었어요</blockquote><a class="go" href="https://blog.naver.com/snyou_dr/224510234212" target="_blank" rel="noopener">블로그에서 원문 보기 →</a>
   </div>
-  <p class="msg" data-id="n261218-2"></p>
+  <div class="bottom">
+    
+    <div class="lbrow"><label class="lb" for="t-n261218-2">원장님 답변</label><div class="picks"><button type="button" class="pick" data-id="n261218-2" data-i="0">A안</button><button type="button" class="pick" data-id="n261218-2" data-i="1">B안</button></div></div>
+    <textarea id="t-n261218-2" data-id="n261218-2">마음 나눠 주셔서 고마워요. 놀라고 속상하셨을 텐데, 지금 알게 된 것도 준비의 시작이에요. 남편분이랑 같이 하나씩 해 봐요!</textarea>
+    <div class="btns">
+      <button type="button" class="ok" data-id="n261218-2">이대로 확인</button>
+      <button type="button" class="skip" data-id="n261218-2">답하지 않기</button>
+    </div>
+    <p class="msg" data-id="n261218-2"></p>
+  </div>
 </article>
 </div>
 <script>
@@ -86,9 +106,9 @@ function show(id, it) {
   const card = $("#" + id), st = $('.st[data-id="' + id + '"]'), ok = $('.ok[data-id="' + id + '"]');
   card.classList.toggle("done", !!it);
   ok.classList.toggle("saved", !!it && it.choice === "ok");
-  st.textContent = !it ? "" : it.choice === "skip" ? "답하지 않기로 함" : "확인됨 · " + fmt(it.updatedAt);
+  st.textContent = !it ? "확인 전" : it.choice === "skip" ? "답하지 않기로 함" : "확인됨 · " + fmt(it.updatedAt);
   ok.textContent = it && it.choice === "ok" ? "확인됨 (고치면 다시 누르기)" : "이대로 확인";
-  const n = $$(".cmt.done").length; $(".count").textContent = $$(".cmt").length + "개 중 " + n + "개 확인";
+  const n = $$(".cmt.done").length, t = $$(".cmt").length; $(".cn").textContent = t + "개 중 " + n + "개 확인"; $(".bar i").style.width = (t ? n / t * 100 : 0) + "%";
 }
 document.addEventListener("click", async e => {
   const p = e.target.closest(".pick");
