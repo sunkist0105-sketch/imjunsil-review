@@ -43,7 +43,6 @@ h1 mark { background:linear-gradient(transparent 62%, var(--point) 62%, var(--po
 .lock { background:#fff; border:1.5px solid var(--warn); color:var(--warn); }
 .st { display:inline-block; font-size:13px; font-weight:800; color:var(--muted); border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:1px 10px; white-space:nowrap; }
 .cmt.done .st { color:#fff; background:var(--olive); border-color:var(--olive); }
-.cmt.skip .st { color:var(--muted); background:var(--soft); }
 .detail { display:none; border-top:1.5px dashed var(--line); }
 .cmt.open .detail { display:block; }
 .top { background:var(--soft); padding:18px 24px 18px; }
@@ -52,24 +51,19 @@ h1 mark { background:linear-gradient(transparent 62%, var(--point) 62%, var(--po
 .sum { margin:0 0 12px; font-size:19px; }
 .sum span { display:block; margin-bottom:2px; font-size:14px; font-weight:800; color:var(--warn); }
 .go { display:inline-block; font-size:17px; font-weight:800; color:var(--ink); text-decoration:underline; text-decoration-color:var(--point); text-decoration-thickness:3px; text-underline-offset:5px; }
-.alert { margin:0 0 16px; padding:10px 14px; background:#FBF3EE; border-radius:10px; color:var(--warn); font-weight:700; font-size:17px; }
-.lbrow { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
-.lb { font-size:17px; font-weight:800; }
-.picks { display:inline-flex; background:var(--soft); border-radius:10px; padding:3px; }
-.pick { font:inherit; font-size:15px; font-weight:700; color:var(--muted); background:transparent; border:0; border-radius:8px; padding:3px 16px; cursor:pointer; }
-.pick.on { background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(40,40,36,.12); }
+.lb { display:block; margin-bottom:8px; font-size:17px; font-weight:800; }
+textarea[readonly] { background:var(--soft); border-color:transparent; color:var(--ink); }
 textarea { display:block; width:100%; min-height:150px; resize:vertical; font:inherit; font-size:20px; line-height:1.7; color:var(--ink); background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:14px 16px; }
 textarea:focus { outline:none; border-color:var(--olive); box-shadow:0 0 0 3px rgba(200,230,74,.35); }
 .btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
 .btns button { font:inherit; font-size:18px; font-weight:800; border-radius:12px; padding:12px 24px; cursor:pointer; }
 .ok { flex:1; background:var(--ink); color:#fff; border:0; }
-.ok.saved { background:var(--olive); }
-.skip { background:#fff; color:var(--muted); border:1.5px solid var(--line); }
+.edit { flex:1; background:#fff; color:var(--ink); border:1.5px solid var(--line); }
 button:disabled { opacity:.5; }
 .msg { min-height:1.4em; margin:10px 0 0; font-weight:700; color:var(--olive); font-size:16px; }
 .msg.err { color:var(--warn); }
 @media (max-width:640px) {
-  .wrap { padding-top:32px; } h1 { font-size:34px; } .top, .bottom { padding-left:16px; padding-right:16px; } .ok { flex-basis:100%; } .skip { flex:1; }
+  .wrap { padding-top:32px; } h1 { font-size:34px; } .top, .bottom { padding-left:16px; padding-right:16px; }
   .cols { display:none; }
   .row { grid-template-columns:auto minmax(0,1fr) auto 18px; grid-template-areas:"pf who st ar" "pv pv pv pv"; row-gap:4px; column-gap:10px; padding:14px 12px; }
   .c-pf { grid-area:pf; } .c-who { grid-area:who; } .c-st { grid-area:st; } .c-ar { grid-area:ar; } .c-pv { grid-area:pv; } .c-dt { display:none; }
@@ -78,7 +72,7 @@ button:disabled { opacity:.5; }
 </head>
 <body>
 <div class="wrap">
-  <header class="hero"><p class="brand">김세정의 임신준비실</p><h1>원장님 <mark>댓글함</mark></h1><p>답변 초안을 고치거나 그대로 두고 [이대로 확인]을 눌러 주세요. 다는 건 저희가 할게요.</p></header>
+  <header class="hero"><p class="brand">김세정의 임신준비실</p><h1>원장님 <mark>댓글함</mark></h1></header>
   <div class="count"><span class="cn"></span><span class="bar"><i></i></span></div>
   <div class="list">
     <div class="cols"><span>플랫폼</span><span>작성자</span><span>내용</span><span>날짜</span><span>상태</span><span></span></div>
@@ -88,7 +82,7 @@ button:disabled { opacity:.5; }
     <span class="c-who">윤**</span>
     <span class="c-pv">오랜 기간 난임 치료를 받아 왔고, 지금 다니는 병원에서도 어렵다는 얘기를 들은 분이에요. 아직 포기하고 싶지 않다며, 원장님께 초진을 받으러 가도 되는지 조심스럽게 묻는 비밀댓글이에요. 자세한 내용(병력·수치)은 아래 버튼으로 블로그에서 직접 봐 주세요.</span>
     <span class="c-dt">12.11</span>
-    <span class="c-st"><span class="st" data-id="n261218-1">확인 전</span></span>
+    <span class="c-st"><span class="st" data-id="n261218-1">답변 전</span></span>
     <span class="c-ar" aria-hidden="true">⌄</span>
   </button>
   <div class="detail">
@@ -96,12 +90,11 @@ button:disabled { opacity:.5; }
     <div class="sum"><span>요약</span>오랜 기간 난임 치료를 받아 왔고, 지금 다니는 병원에서도 어렵다는 얘기를 들은 분이에요. 아직 포기하고 싶지 않다며, 원장님께 초진을 받으러 가도 되는지 조심스럽게 묻는 비밀댓글이에요. 자세한 내용(병력·수치)은 아래 버튼으로 블로그에서 직접 봐 주세요.</div><a class="go" href="https://blog.naver.com/snyou_dr/224510234212" target="_blank" rel="noopener">블로그에서 원문 보기 →</a>
   </div>
   <div class="bottom">
-    <p class="alert">진료를 받아도 되는지 묻는 댓글이라 원장님이 꼭 직접 판단해 주세요. 비밀댓글로 답합니다.</p>
-    <div class="lbrow"><label class="lb" for="t-n261218-1">원장님 답변</label><div class="picks"><button type="button" class="pick" data-id="n261218-1" data-i="0">A안</button><button type="button" class="pick" data-id="n261218-1" data-i="1">B안</button></div></div>
-    <textarea id="t-n261218-1" data-id="n261218-1">용기 내서 남겨 주셔서 고마워요. 그동안 얼마나 애쓰셨을지 글에서 다 느껴져요. 수치만으로 다 정해지는 건 아니라서, 지금 상태를 직접 보고 같이 얘기해 보고 싶어요. 편하실 때 초진으로 오세요.</textarea>
+    <label class="lb" for="t-n261218-1">원장님 답변</label>
+    <textarea id="t-n261218-1" data-id="n261218-1"></textarea>
     <div class="btns">
-      <button type="button" class="ok" data-id="n261218-1">이대로 확인</button>
-      <button type="button" class="skip" data-id="n261218-1">답하지 않기</button>
+      <button type="button" class="ok" data-id="n261218-1">완료</button>
+      <button type="button" class="edit" data-id="n261218-1" hidden>수정</button>
     </div>
     <p class="msg" data-id="n261218-1"></p>
   </div>
@@ -113,7 +106,7 @@ button:disabled { opacity:.5; }
     <span class="c-who">뷰티졸리</span>
     <span class="c-pv">저는 집에가서 남편 잡고 울었습니다. 준비하는 시간이 짧을수 있겠구나 싶어서요 ~ 예상보다 적은 숫자에 놀랐다가 슬펐다가 빨리 준비해야 겠구나 그런 생각이 들었어요</span>
     <span class="c-dt">12.16</span>
-    <span class="c-st"><span class="st" data-id="n261218-2">확인 전</span></span>
+    <span class="c-st"><span class="st" data-id="n261218-2">답변 전</span></span>
     <span class="c-ar" aria-hidden="true">⌄</span>
   </button>
   <div class="detail">
@@ -121,12 +114,11 @@ button:disabled { opacity:.5; }
     <blockquote class="orig">저는 집에가서 남편 잡고 울었습니다.<br>준비하는 시간이 짧을수 있겠구나 싶어서요 ~<br>예상보다 적은 숫자에 놀랐다가 슬펐다가 빨리 준비해야 겠구나 그런 생각이 들었어요</blockquote><a class="go" href="https://blog.naver.com/snyou_dr/224510234212" target="_blank" rel="noopener">블로그에서 원문 보기 →</a>
   </div>
   <div class="bottom">
-    
-    <div class="lbrow"><label class="lb" for="t-n261218-2">원장님 답변</label><div class="picks"><button type="button" class="pick" data-id="n261218-2" data-i="0">A안</button><button type="button" class="pick" data-id="n261218-2" data-i="1">B안</button></div></div>
-    <textarea id="t-n261218-2" data-id="n261218-2">마음 나눠 주셔서 고마워요. 놀라고 속상하셨을 텐데, 지금 알게 된 것도 준비의 시작이에요. 남편분이랑 같이 하나씩 해 봐요!</textarea>
+    <label class="lb" for="t-n261218-2">원장님 답변</label>
+    <textarea id="t-n261218-2" data-id="n261218-2"></textarea>
     <div class="btns">
-      <button type="button" class="ok" data-id="n261218-2">이대로 확인</button>
-      <button type="button" class="skip" data-id="n261218-2">답하지 않기</button>
+      <button type="button" class="ok" data-id="n261218-2">완료</button>
+      <button type="button" class="edit" data-id="n261218-2" hidden>수정</button>
     </div>
     <p class="msg" data-id="n261218-2"></p>
   </div>
@@ -135,18 +127,19 @@ button:disabled { opacity:.5; }
   </div>
 </div>
 <script>
-const API = "https://script.google.com/macros/s/AKfycbxfRlzuhHHnee2iJ8PZktf9dA-MKz68Wo8Dto-2SMKIE8hYzU_86lTTjzar-uhrEjwn/exec", DRAFTS = {"n261218-1": ["용기 내서 남겨 주셔서 고마워요. 그동안 얼마나 애쓰셨을지 글에서 다 느껴져요. 수치만으로 다 정해지는 건 아니라서, 지금 상태를 직접 보고 같이 얘기해 보고 싶어요. 편하실 때 초진으로 오세요.", "긴 시간 정말 고생 많으셨어요. 포기하고 싶지 않은 그 마음, 충분히 이해해요. 지금까지의 검사·시술 기록을 챙겨서 한번 오시면, 할 수 있는 방법이 있는지 꼼꼼히 같이 볼게요."], "n261218-2": ["마음 나눠 주셔서 고마워요. 놀라고 속상하셨을 텐데, 지금 알게 된 것도 준비의 시작이에요. 남편분이랑 같이 하나씩 해 봐요!", "많이 놀라셨죠. 그래도 이렇게 빨리 알아차리신 게 제일 큰 한 걸음이에요. 같이 화이팅해요 😊"]}, EP = "cmt";
+const API = "https://script.google.com/macros/s/AKfycbxfRlzuhHHnee2iJ8PZktf9dA-MKz68Wo8Dto-2SMKIE8hYzU_86lTTjzar-uhrEjwn/exec", EP = "cmt";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const fmt = t => { try { const d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate() + " " + d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); } catch (e) { return ""; } };
 function show(id, it) {
-  const card = $("#" + id), st = $('.st[data-id="' + id + '"]'), ok = $('.ok[data-id="' + id + '"]');
-  card.classList.toggle("done", !!it && it.choice === "ok");
-  card.classList.toggle("skip", !!it && it.choice === "skip");
-  ok.classList.toggle("saved", !!it && it.choice === "ok");
-  st.textContent = !it ? "확인 전" : it.choice === "skip" ? "답 안 함" : "확인됨";
-  st.title = it ? fmt(it.updatedAt) : "";
-  ok.textContent = it && it.choice === "ok" ? "확인됨 (고치면 다시 누르기)" : "이대로 확인";
-  const n = $$(".cmt.done, .cmt.skip").length, t = $$(".cmt").length; $(".cn").textContent = t + "개 중 " + n + "개 확인"; $(".bar i").style.width = (t ? n / t * 100 : 0) + "%";
+  // it = 저장된 답변(완료) 또는 null(작성 중)
+  const card = $("#" + id), st = $('.st[data-id="' + id + '"]'), done = !!it && it.choice === "ok";
+  card.classList.toggle("done", done);
+  $("#t-" + id).readOnly = done;
+  $('.ok[data-id="' + id + '"]').hidden = done;
+  $('.edit[data-id="' + id + '"]').hidden = !done;
+  st.textContent = done ? "완료" : "답변 전";
+  st.title = done ? fmt(it.updatedAt) : "";
+  const n = $$(".cmt.done").length, t = $$(".cmt").length; $(".cn").textContent = t + "개 중 " + n + "개 완료"; $(".bar i").style.width = (t ? n / t * 100 : 0) + "%";
 }
 function toggle(id, open) {
   const c = $("#" + id); open = open == null ? !c.classList.contains("open") : open;
@@ -155,25 +148,25 @@ function toggle(id, open) {
 document.addEventListener("click", async e => {
   const rw = e.target.closest(".row");
   if (rw) { toggle(rw.dataset.id); return; }
-  const p = e.target.closest(".pick");
-  if (p) { const id = p.dataset.id; $("#t-" + id).value = DRAFTS[id][+p.dataset.i]; $$('.pick[data-id="' + id + '"]').forEach(b => b.classList.toggle("on", b === p)); return; }
-  const b = e.target.closest(".ok, .skip"); if (!b) return;
-  const id = b.dataset.id, choice = b.classList.contains("ok") ? "ok" : "skip", text = $("#t-" + id).value.trim(), m = $('.msg[data-id="' + id + '"]');
-  if (choice === "ok" && !text) { m.textContent = "답변을 적어 주세요."; m.className = "msg err"; return; }
-  $$('button[data-id="' + id + '"]').forEach(x => x.disabled = true); m.textContent = "저장하는 중…"; m.className = "msg";
+  const ed = e.target.closest(".edit");
+  if (ed) { const id = ed.dataset.id; show(id, null); const t = $("#t-" + id); t.focus(); t.setSelectionRange(t.value.length, t.value.length); $('.msg[data-id="' + id + '"]').textContent = ""; return; }
+  const b = e.target.closest(".ok"); if (!b) return;
+  const id = b.dataset.id, text = $("#t-" + id).value.trim(), m = $('.msg[data-id="' + id + '"]');
+  if (!text) { m.textContent = "답변을 적어 주세요."; m.className = "msg err"; return; }
+  b.disabled = true; m.textContent = "저장하는 중…"; m.className = "msg";
   try {
-    const r = await fetch(API, { method: "POST", body: JSON.stringify({ ep: EP, items: [{ section: id, text, choice }] }) });
+    const r = await fetch(API, { method: "POST", body: JSON.stringify({ ep: EP, items: [{ section: id, text, choice: "ok" }] }) });
     const j = await r.json(); if (!j.ok) throw new Error(j.error);
-    show(id, { choice, updatedAt: j.savedAt }); m.textContent = choice === "ok" ? "저장했어요. 이 답변으로 달게요." : "저장했어요. 이 댓글은 답하지 않을게요.";
+    show(id, { choice: "ok", updatedAt: j.savedAt }); m.textContent = "저장했어요.";
   } catch (err) { m.textContent = "저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요."; m.className = "msg err"; }
-  finally { $$('button[data-id="' + id + '"]').forEach(x => x.disabled = false); }
+  finally { b.disabled = false; }
 });
 (async () => {
-  $$(".cmt").forEach(c => { const p = $(".pick", c); if (p) p.classList.add("on"); show(c.dataset.id, null); });
+  $$(".cmt").forEach(c => show(c.dataset.id, null));
   const first = $(".cmt"); if (first) toggle(first.dataset.id, true);
   try {
     const j = await (await fetch(API + "?ep=" + EP)).json();
-    for (const it of j.items || []) { const t = $("#t-" + it.section); if (!t) continue; if (it.text) t.value = it.text; show(it.section, it); }
+    for (const it of j.items || []) { const t = $("#t-" + it.section); if (!t || it.choice !== "ok") continue; t.value = it.text || ""; show(it.section, it); }
   } catch (e) {}
 })();
 </script>
