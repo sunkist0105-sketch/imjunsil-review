@@ -170,11 +170,11 @@ document.addEventListener("click", async e => {
 });
 (async () => {
   $$(".cmt").forEach(c => { const p = $(".pick", c); if (p) p.classList.add("on"); show(c.dataset.id, null); });
+  const first = $(".cmt"); if (first) toggle(first.dataset.id, true);
   try {
     const j = await (await fetch(API + "?ep=" + EP)).json();
     for (const it of j.items || []) { const t = $("#t-" + it.section); if (!t) continue; if (it.text) t.value = it.text; show(it.section, it); }
   } catch (e) {}
-  const first = $(".cmt:not(.done):not(.skip)"); if (first) toggle(first.dataset.id, true);
 })();
 </script>
 </body>
