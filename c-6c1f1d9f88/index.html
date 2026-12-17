@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>원장님 댓글함</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root { --bg:#F1F0EC; --surface:#FAF9F6; --line:#DEDCD6; --ink:#33332F; --muted:#7A7872; --char:#3A3A36;
+  --point:#C8E64A; --olive:#5E7A35; --warn:#A4583A; --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1F1F1D; --surface:#282826; --line:#3B3B37; --ink:#E4E2DC; --muted:#A09E97; --char:#34342F; --olive:#B5CF5A; --warn:#E0A07E; color-scheme:dark; } }
+* { box-sizing:border-box; } html, body { margin:0; }
+body { background:var(--bg); color:var(--ink); font-family:var(--font); font-size:20px; line-height:1.7; word-break:keep-all; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:820px; margin:0 auto; padding:24px 18px 80px; }
+.hero { background:var(--char); color:#EEECE6; border-radius:20px; padding:30px 30px; margin-bottom:22px; }
+h1 { font-size:38px; font-weight:900; letter-spacing:-.03em; line-height:1.25; margin:0 0 6px; }
+h1 mark { background:none; color:var(--point); }
+.hero p { margin:0; color:#B9B7B0; font-size:19px; }
+.count { margin:0 0 16px; font-weight:700; color:var(--muted); font-size:18px; }
+.cmt { background:var(--surface); border:1.5px solid var(--line); border-radius:18px; padding:22px 24px; margin-bottom:22px; }
+.cmt.done { border-color:var(--olive); }
+.hd { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-bottom:12px; }
+.pf, .lock { font-size:15px; font-weight:700; border-radius:6px; padding:0 9px; line-height:1.7; }
+.pf { background:var(--char); color:#EEECE6; }
+.lock { border:1.5px solid var(--warn); color:var(--warn); }
+.who { font-size:22px; font-weight:800; }
+.dt { color:var(--muted); font-size:16px; }
+.st { margin-left:auto; font-size:16px; font-weight:800; color:var(--olive); }
+.orig { margin:0 0 14px; padding:14px 18px; border-left:4px solid var(--line); background:var(--bg); border-radius:8px; font-size:19px; }
+.sum { margin:0 0 12px; padding:14px 18px; border-left:4px solid var(--warn); background:var(--bg); border-radius:8px; font-size:19px; }
+.sum span { display:block; font-size:15px; font-weight:700; color:var(--warn); }
+.go { display:inline-block; margin:0 0 14px; font-size:18px; font-weight:800; color:var(--ink); text-decoration:underline; text-decoration-color:var(--point); text-decoration-thickness:3px; text-underline-offset:4px; }
+.alert { margin:0 0 14px; color:var(--warn); font-weight:700; font-size:18px; }
+.lb { display:block; font-size:17px; font-weight:700; color:var(--muted); margin-bottom:6px; }
+.picks { display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:16px; color:var(--muted); font-weight:700; }
+.pick { font:inherit; font-size:16px; font-weight:700; color:var(--ink); background:transparent; border:1.5px solid var(--line); border-radius:999px; padding:2px 14px; cursor:pointer; }
+.pick.on { border-color:var(--olive); color:var(--olive); }
+textarea { width:100%; min-height:130px; resize:vertical; font:inherit; font-size:20px; color:var(--ink); background:var(--bg); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; }
+.btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+.btns button { font:inherit; font-size:19px; font-weight:800; border-radius:14px; padding:12px 26px; cursor:pointer; }
+.ok { background:var(--char); color:#EEECE6; border:0; }
+.ok.saved { background:var(--olive); color:#fff; }
+.skip { background:transparent; color:var(--muted); border:1.5px solid var(--line); }
+button:disabled { opacity:.5; }
+.msg { min-height:1.4em; margin:10px 0 0; font-weight:700; color:var(--olive); font-size:17px; }
+.msg.err { color:var(--warn); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero"><h1>원장님 <mark>댓글함</mark></h1><p>답변 초안을 고치거나 그대로 두고 [이대로 확인]을 눌러 주세요. 다는 건 저희가 할게요.</p></header>
+  <p class="count"></p>
+  <article class="cmt" id="n261218-1" data-id="n261218-1">
+  <header class="hd"><span class="pf">블로그</span><span class="lock">비밀댓글</span><b class="who">윤**</b><span class="dt">2026.12.11</span><span class="st" data-id="n261218-1"></span></header>
+  <div class="sum"><span>요약</span>오랜 기간 난임 치료를 받아 왔고, 지금 다니는 병원에서도 어렵다는 얘기를 들은 분이에요. 아직 포기하고 싶지 않다며, 원장님께 초진을 받으러 가도 되는지 조심스럽게 묻는 비밀댓글이에요. 자세한 내용(병력·수치)은 아래 버튼으로 블로그에서 직접 봐 주세요.</div><a class="go" href="https://blog.naver.com/snyou_dr/224510234212" target="_blank" rel="noopener">블로그에서 원문 보기 →</a>
+  <p class="alert">진료를 받아도 되는지 묻는 댓글이라 원장님이 꼭 직접 판단해 주세요. 비밀댓글로 답합니다.</p>
+  <label class="lb" for="t-n261218-1">원장님 답변</label>
+  <div class="picks"><span>초안 고르기</span><button type="button" class="pick" data-id="n261218-1" data-i="0">A안</button><button type="button" class="pick" data-id="n261218-1" data-i="1">B안</button></div>
+  <textarea id="t-n261218-1" data-id="n261218-1">용기 내서 남겨 주셔서 고마워요. 그동안 얼마나 애쓰셨을지 글에서 다 느껴져요. 수치만으로 다 정해지는 건 아니라서, 지금 상태를 직접 보고 같이 얘기해 보고 싶어요. 편하실 때 초진으로 오세요.</textarea>
+  <div class="btns">
+    <button type="button" class="ok" data-id="n261218-1">이대로 확인</button>
+    <button type="button" class="skip" data-id="n261218-1">답하지 않기</button>
+  </div>
+  <p class="msg" data-id="n261218-1"></p>
+</article>
+<article class="cmt" id="n261218-2" data-id="n261218-2">
+  <header class="hd"><span class="pf">블로그</span><b class="who">뷰티졸리</b><span class="dt">2026.12.16</span><span class="st" data-id="n261218-2"></span></header>
+  <blockquote class="orig">저는 집에가서 남편 잡고 울었습니다.<br>준비하는 시간이 짧을수 있겠구나 싶어서요 ~<br>예상보다 적은 숫자에 놀랐다가 슬펐다가 빨리 준비해야 겠구나 그런 생각이 들었어요</blockquote><a class="go" href="https://blog.naver.com/snyou_dr/224510234212" target="_blank" rel="noopener">블로그에서 원문 보기 →</a>
+  
+  <label class="lb" for="t-n261218-2">원장님 답변</label>
+  <div class="picks"><span>초안 고르기</span><button type="button" class="pick" data-id="n261218-2" data-i="0">A안</button><button type="button" class="pick" data-id="n261218-2" data-i="1">B안</button></div>
+  <textarea id="t-n261218-2" data-id="n261218-2">마음 나눠 주셔서 고마워요. 놀라고 속상하셨을 텐데, 지금 알게 된 것도 준비의 시작이에요. 남편분이랑 같이 하나씩 해 봐요!</textarea>
+  <div class="btns">
+    <button type="button" class="ok" data-id="n261218-2">이대로 확인</button>
+    <button type="button" class="skip" data-id="n261218-2">답하지 않기</button>
+  </div>
+  <p class="msg" data-id="n261218-2"></p>
+</article>
+</div>
+<script>
+const API = "https://script.google.com/macros/s/AKfycbxfRlzuhHHnee2iJ8PZktf9dA-MKz68Wo8Dto-2SMKIE8hYzU_86lTTjzar-uhrEjwn/exec", DRAFTS = {"n261218-1": ["용기 내서 남겨 주셔서 고마워요. 그동안 얼마나 애쓰셨을지 글에서 다 느껴져요. 수치만으로 다 정해지는 건 아니라서, 지금 상태를 직접 보고 같이 얘기해 보고 싶어요. 편하실 때 초진으로 오세요.", "긴 시간 정말 고생 많으셨어요. 포기하고 싶지 않은 그 마음, 충분히 이해해요. 지금까지의 검사·시술 기록을 챙겨서 한번 오시면, 할 수 있는 방법이 있는지 꼼꼼히 같이 볼게요."], "n261218-2": ["마음 나눠 주셔서 고마워요. 놀라고 속상하셨을 텐데, 지금 알게 된 것도 준비의 시작이에요. 남편분이랑 같이 하나씩 해 봐요!", "많이 놀라셨죠. 그래도 이렇게 빨리 알아차리신 게 제일 큰 한 걸음이에요. 같이 화이팅해요 😊"]}, EP = "cmt";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = t => { try { const d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate() + " " + d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); } catch (e) { return ""; } };
+function show(id, it) {
+  const card = $("#" + id), st = $('.st[data-id="' + id + '"]'), ok = $('.ok[data-id="' + id + '"]');
+  card.classList.toggle("done", !!it);
+  ok.classList.toggle("saved", !!it && it.choice === "ok");
+  st.textContent = !it ? "" : it.choice === "skip" ? "답하지 않기로 함" : "확인됨 · " + fmt(it.updatedAt);
+  ok.textContent = it && it.choice === "ok" ? "확인됨 (고치면 다시 누르기)" : "이대로 확인";
+  const n = $$(".cmt.done").length; $(".count").textContent = $$(".cmt").length + "개 중 " + n + "개 확인";
+}
+document.addEventListener("click", async e => {
+  const p = e.target.closest(".pick");
+  if (p) { const id = p.dataset.id; $("#t-" + id).value = DRAFTS[id][+p.dataset.i]; $$('.pick[data-id="' + id + '"]').forEach(b => b.classList.toggle("on", b === p)); return; }
+  const b = e.target.closest(".ok, .skip"); if (!b) return;
+  const id = b.dataset.id, choice = b.classList.contains("ok") ? "ok" : "skip", text = $("#t-" + id).value.trim(), m = $('.msg[data-id="' + id + '"]');
+  if (choice === "ok" && !text) { m.textContent = "답변을 적어 주세요."; m.className = "msg err"; return; }
+  $$('button[data-id="' + id + '"]').forEach(x => x.disabled = true); m.textContent = "저장하는 중…"; m.className = "msg";
+  try {
+    const r = await fetch(API, { method: "POST", body: JSON.stringify({ ep: EP, items: [{ section: id, text, choice }] }) });
+    const j = await r.json(); if (!j.ok) throw new Error(j.error);
+    show(id, { choice, updatedAt: j.savedAt }); m.textContent = choice === "ok" ? "저장했어요. 이 답변으로 달게요." : "저장했어요. 이 댓글은 답하지 않을게요.";
+  } catch (err) { m.textContent = "저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요."; m.className = "msg err"; }
+  finally { $$('button[data-id="' + id + '"]').forEach(x => x.disabled = false); }
+});
+(async () => {
+  $$(".cmt").forEach(c => { const p = $(".pick", c); if (p) p.classList.add("on"); show(c.dataset.id, null); });
+  try {
+    const j = await (await fetch(API + "?ep=" + EP)).json();
+    for (const it of j.items || []) { const t = $("#t-" + it.section); if (!t) continue; if (it.text) t.value = it.text; show(it.section, it); }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
