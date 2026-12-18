@@ -23,15 +23,19 @@ h1 mark { background:linear-gradient(transparent 62%, var(--point) 62%, var(--po
 .bar { flex:1; height:6px; background:var(--soft); border-radius:3px; overflow:hidden; }
 .bar i { display:block; height:100%; width:0; background:var(--olive); transition:width .3s; }
 /* 목록: 줄마다 같은 칸(플랫폼 · 작성자 · 내용 · 날짜 · 상태)이 세로로 맞춰진다. 줄을 누르면 아래로 펼쳐짐 */
-.list { border-top:2px solid var(--ink); }
-.cols, .row { display:grid; grid-template-columns:118px 92px minmax(0,1fr) 58px 88px 22px; align-items:center; column-gap:14px; }
+.grp { margin-bottom:40px; }
+.grp-h { display:flex; align-items:baseline; gap:10px; margin:0 0 10px; padding-bottom:10px; border-bottom:2px solid var(--ink); }
+.grp-h h2 { margin:0; font-size:26px; font-weight:900; letter-spacing:-.02em; }
+.grp-h .gn { font-size:16px; font-weight:700; color:var(--muted); }
+.grp-h .gn b { color:var(--olive); }
+.cols, .row { display:grid; grid-template-columns:150px minmax(0,1fr) 58px 88px 22px; align-items:center; column-gap:14px; }
 .cols { padding:10px 14px; font-size:14px; font-weight:800; color:var(--muted); border-bottom:1.5px solid var(--line); }
-.cols span:nth-child(4), .cols span:nth-child(5) { text-align:center; }
+.cols span:nth-child(3), .cols span:nth-child(4) { text-align:center; }
 .cmt { border-bottom:1.5px solid var(--line); }
 .row { width:100%; font:inherit; color:inherit; text-align:left; background:#fff; border:0; padding:16px 14px; cursor:pointer; }
 .row:hover { background:var(--soft); }
 .cmt.open .row { background:var(--soft); }
-.c-pf { display:flex; gap:5px; flex-wrap:nowrap; }
+.lock { margin-right:8px; vertical-align:1px; }
 .c-who { font-size:18px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .c-pv { font-size:17px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .c-dt { font-size:15px; color:var(--muted); text-align:center; font-variant-numeric:tabular-nums; }
@@ -66,8 +70,8 @@ button:disabled { opacity:.5; }
 @media (max-width:640px) {
   .wrap { padding-top:32px; } h1 { font-size:34px; } .top, .bottom { padding-left:16px; padding-right:16px; }
   .cols { display:none; }
-  .row { grid-template-columns:auto minmax(0,1fr) auto 18px; grid-template-areas:"pf who st ar" "pv pv pv pv"; row-gap:4px; column-gap:10px; padding:14px 12px; }
-  .c-pf { grid-area:pf; } .c-who { grid-area:who; } .c-st { grid-area:st; } .c-ar { grid-area:ar; } .c-pv { grid-area:pv; } .c-dt { display:none; }
+  .row { grid-template-columns:minmax(0,1fr) auto 18px; grid-template-areas:"who st ar" "pv pv pv"; row-gap:4px; column-gap:10px; padding:14px 12px; }
+  .c-who { grid-area:who; } .c-st { grid-area:st; } .c-ar { grid-area:ar; } .c-pv { grid-area:pv; } .c-dt { display:none; }
 }
 </style>
 </head>
@@ -76,10 +80,8 @@ button:disabled { opacity:.5; }
   <header class="hero"><p class="brand">김세정의 임신준비실</p><h1>원장님 <mark>댓글함</mark></h1></header>
   <div class="count"><span class="cn"></span><span class="bar"><i></i></span></div>
   <div class="list">
-    <div class="cols"><span>플랫폼</span><span>작성자</span><span>내용</span><span>날짜</span><span>상태</span><span></span></div>
-    <article class="cmt" id="i261218-11" data-id="i261218-11">
+    <section class="grp"><header class="grp-h"><h2>인스타</h2><span class="gn"></span></header><div class="cols"><span>작성자</span><span>내용</span><span>날짜</span><span>상태</span><span></span></div><article class="cmt" id="i261218-11" data-id="i261218-11">
   <button type="button" class="row" data-id="i261218-11" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">darya.bear</span>
     <span class="c-pv">(yo.jamjam 님 댓글에 단 답글) @yo.jamjam 맞아 근데 임신을 때 활신 더 많나요 한 50-100배 정도</span>
     <span class="c-dt">12.17</span>
@@ -104,7 +106,6 @@ button:disabled { opacity:.5; }
 </article>
 <article class="cmt" id="i261218-12" data-id="i261218-12">
   <button type="button" class="row" data-id="i261218-12" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">darya.bear</span>
     <span class="c-pv">근데 평소 PMS심한고 배란때마다 그나마 살 것 같은데 과배란 주사 맞을때 기분 너무너무 좋았어요 그냥 평생 맞고 싶어요😂</span>
     <span class="c-dt">12.17</span>
@@ -127,34 +128,8 @@ button:disabled { opacity:.5; }
   </div>
   </div>
 </article>
-<article class="cmt" id="n261218-2" data-id="n261218-2">
-  <button type="button" class="row" data-id="n261218-2" aria-expanded="false">
-    <span class="c-pf"><span class="pf">블로그</span></span>
-    <span class="c-who">뷰티졸리</span>
-    <span class="c-pv">저는 집에가서 남편 잡고 울었습니다. 준비하는 시간이 짧을수 있겠구나 싶어서요 ~ 예상보다 적은 숫자에 놀랐다가 슬펐다가 빨리 준비해야 겠구나 그런 생각이 들었어요</span>
-    <span class="c-dt">12.16</span>
-    <span class="c-st"><span class="st" data-id="n261218-2">답변 전</span></span>
-    <span class="c-ar" aria-hidden="true">⌄</span>
-  </button>
-  <div class="detail">
-  <div class="top">
-    
-    <blockquote class="orig">저는 집에가서 남편 잡고 울었습니다.<br>준비하는 시간이 짧을수 있겠구나 싶어서요 ~<br>예상보다 적은 숫자에 놀랐다가 슬펐다가 빨리 준비해야 겠구나 그런 생각이 들었어요</blockquote><a class="go" href="https://blog.naver.com/snyou_dr/224510234212" target="_blank" rel="noopener">블로그에서 원문 보기 →</a>
-  </div>
-  <div class="bottom">
-    <label class="lb" for="t-n261218-2">원장님 답변</label>
-    <textarea id="t-n261218-2" data-id="n261218-2"></textarea>
-    <div class="btns">
-      <button type="button" class="ok" data-id="n261218-2">완료</button>
-      <button type="button" class="edit" data-id="n261218-2" hidden>수정</button>
-    </div>
-    <p class="msg" data-id="n261218-2"></p>
-  </div>
-  </div>
-</article>
 <article class="cmt" id="i261218-1" data-id="i261218-1">
   <button type="button" class="row" data-id="i261218-1" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">choo_pil</span>
     <span class="c-pv">남성분들 원인도 많은편이죠 요새는 😢</span>
     <span class="c-dt">12.16</span>
@@ -179,7 +154,6 @@ button:disabled { opacity:.5; }
 </article>
 <article class="cmt" id="i261218-2" data-id="i261218-2">
   <button type="button" class="row" data-id="i261218-2" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">ip_test.63</span>
     <span class="c-pv">세정원장님 작년에 차병원에서 뵈었었는데 다음번에는 에스엔유로 뵈러갈게요 축하드려요~👏👏</span>
     <span class="c-dt">12.14</span>
@@ -204,7 +178,6 @@ button:disabled { opacity:.5; }
 </article>
 <article class="cmt" id="i261218-3" data-id="i261218-3">
   <button type="button" class="row" data-id="i261218-3" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">uljin_hair</span>
     <span class="c-pv">원장님 추카드려요~~♡♡</span>
     <span class="c-dt">12.14</span>
@@ -229,7 +202,6 @@ button:disabled { opacity:.5; }
 </article>
 <article class="cmt" id="i261218-4" data-id="i261218-4">
   <button type="button" class="row" data-id="i261218-4" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">long.zine</span>
     <span class="c-pv">축하드려요 👏</span>
     <span class="c-dt">12.14</span>
@@ -254,7 +226,6 @@ button:disabled { opacity:.5; }
 </article>
 <article class="cmt" id="i261218-9" data-id="i261218-9">
   <button type="button" class="row" data-id="i261218-9" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">00jmnbv</span>
     <span class="c-pv">첫째 조산했다면 둘째는 그럴가능성이 더 커지겠죠?</span>
     <span class="c-dt">12.13</span>
@@ -279,7 +250,6 @@ button:disabled { opacity:.5; }
 </article>
 <article class="cmt" id="i261218-5" data-id="i261218-5">
   <button type="button" class="row" data-id="i261218-5" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">dr_uterus_kr</span>
     <span class="c-pv">남편들에게도 공유해주세요 😍</span>
     <span class="c-dt">12.12</span>
@@ -304,7 +274,6 @@ button:disabled { opacity:.5; }
 </article>
 <article class="cmt" id="i261218-6" data-id="i261218-6">
   <button type="button" class="row" data-id="i261218-6" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">dr_uterus_kr</span>
     <span class="c-pv">계획이 확실하면 너무 좋죠 👏</span>
     <span class="c-dt">12.12</span>
@@ -327,34 +296,8 @@ button:disabled { opacity:.5; }
   </div>
   </div>
 </article>
-<article class="cmt" id="n261218-1" data-id="n261218-1">
-  <button type="button" class="row" data-id="n261218-1" aria-expanded="false">
-    <span class="c-pf"><span class="pf">블로그</span><span class="lock">비밀댓글</span></span>
-    <span class="c-who">윤**</span>
-    <span class="c-pv">오랜 기간 난임 치료를 받아 왔고, 지금 다니는 병원에서도 어렵다는 얘기를 들은 분이에요. 아직 포기하고 싶지 않다며, 원장님께 초진을 받으러 가도 되는지 조심스럽게 묻는 비밀댓글이에요. 자세한 내용(병력·수치)은 아래 버튼으로 블로그에서 직접 봐 주세요.</span>
-    <span class="c-dt">12.11</span>
-    <span class="c-st"><span class="st" data-id="n261218-1">답변 전</span></span>
-    <span class="c-ar" aria-hidden="true">⌄</span>
-  </button>
-  <div class="detail">
-  <div class="top">
-    
-    <div class="sum"><span>요약</span>오랜 기간 난임 치료를 받아 왔고, 지금 다니는 병원에서도 어렵다는 얘기를 들은 분이에요. 아직 포기하고 싶지 않다며, 원장님께 초진을 받으러 가도 되는지 조심스럽게 묻는 비밀댓글이에요. 자세한 내용(병력·수치)은 아래 버튼으로 블로그에서 직접 봐 주세요.</div><a class="go" href="https://blog.naver.com/snyou_dr/224510234212" target="_blank" rel="noopener">블로그에서 원문 보기 →</a>
-  </div>
-  <div class="bottom">
-    <label class="lb" for="t-n261218-1">원장님 답변</label>
-    <textarea id="t-n261218-1" data-id="n261218-1"></textarea>
-    <div class="btns">
-      <button type="button" class="ok" data-id="n261218-1">완료</button>
-      <button type="button" class="edit" data-id="n261218-1" hidden>수정</button>
-    </div>
-    <p class="msg" data-id="n261218-1"></p>
-  </div>
-  </div>
-</article>
 <article class="cmt" id="i261218-7" data-id="i261218-7">
   <button type="button" class="row" data-id="i261218-7" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">pellong.pellong</span>
     <span class="c-pv">선생님 저 싱글이라 차병원에서 쌤에게 시술 받았어요. 세번째 하려고 했는데 병원에 안계셔서 절망이었는데 쌤을 찾음… 😍 남자친구랑 계속 시도 중인데 나이가 많아서 안돼요.. 😢이번에 남자친구 데리고 쌤 병원에 같이 가보려구요..</span>
     <span class="c-dt">12.11</span>
@@ -379,7 +322,6 @@ button:disabled { opacity:.5; }
 </article>
 <article class="cmt" id="i261218-8" data-id="i261218-8">
   <button type="button" class="row" data-id="i261218-8" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">kllm_pqo</span>
     <span class="c-pv">오ㅠㅠ 첫째 제왕때 1년6개월이라 들어서 꾹꾹 참고있는데 지금 출산 8개월차 둘째 너무 갖고싶거든요… 바로 준비 할게요!!!</span>
     <span class="c-dt">12.11</span>
@@ -404,7 +346,6 @@ button:disabled { opacity:.5; }
 </article>
 <article class="cmt" id="i261218-15" data-id="i261218-15">
   <button type="button" class="row" data-id="i261218-15" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">garosu.misook</span>
     <span class="c-pv">최저용량인데 ㅜ과배란주사아니고 위고비맞은줄ㅜ</span>
     <span class="c-dt">12.11</span>
@@ -429,7 +370,6 @@ button:disabled { opacity:.5; }
 </article>
 <article class="cmt" id="i261218-10" data-id="i261218-10">
   <button type="button" class="row" data-id="i261218-10" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">yo.jamjam</span>
     <span class="c-pv">29개 채취하면 29배 올라간건가여</span>
     <span class="c-dt">12.04</span>
@@ -454,7 +394,6 @@ button:disabled { opacity:.5; }
 </article>
 <article class="cmt" id="i261218-13" data-id="i261218-13">
   <button type="button" class="row" data-id="i261218-13" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">12roopy</span>
     <span class="c-pv">우왓 갑자기 김세정교수님이🙌교수님최고에요❤️</span>
     <span class="c-dt">12.04</span>
@@ -479,7 +418,6 @@ button:disabled { opacity:.5; }
 </article>
 <article class="cmt" id="i261218-14" data-id="i261218-14">
   <button type="button" class="row" data-id="i261218-14" aria-expanded="false">
-    <span class="c-pf"><span class="pf">인스타</span></span>
     <span class="c-who">uddamie</span>
     <span class="c-pv">진짜 힘들었어요 임신중 증상들보다 더ㅎㅎ</span>
     <span class="c-dt">12.04</span>
@@ -501,7 +439,55 @@ button:disabled { opacity:.5; }
     <p class="msg" data-id="i261218-14"></p>
   </div>
   </div>
+</article></section>
+<section class="grp"><header class="grp-h"><h2>블로그</h2><span class="gn"></span></header><div class="cols"><span>작성자</span><span>내용</span><span>날짜</span><span>상태</span><span></span></div><article class="cmt" id="n261218-2" data-id="n261218-2">
+  <button type="button" class="row" data-id="n261218-2" aria-expanded="false">
+    <span class="c-who">뷰티졸리</span>
+    <span class="c-pv">저는 집에가서 남편 잡고 울었습니다. 준비하는 시간이 짧을수 있겠구나 싶어서요 ~ 예상보다 적은 숫자에 놀랐다가 슬펐다가 빨리 준비해야 겠구나 그런 생각이 들었어요</span>
+    <span class="c-dt">12.16</span>
+    <span class="c-st"><span class="st" data-id="n261218-2">답변 전</span></span>
+    <span class="c-ar" aria-hidden="true">⌄</span>
+  </button>
+  <div class="detail">
+  <div class="top">
+    
+    <blockquote class="orig">저는 집에가서 남편 잡고 울었습니다.<br>준비하는 시간이 짧을수 있겠구나 싶어서요 ~<br>예상보다 적은 숫자에 놀랐다가 슬펐다가 빨리 준비해야 겠구나 그런 생각이 들었어요</blockquote><a class="go" href="https://blog.naver.com/snyou_dr/224510234212" target="_blank" rel="noopener">블로그에서 원문 보기 →</a>
+  </div>
+  <div class="bottom">
+    <label class="lb" for="t-n261218-2">원장님 답변</label>
+    <textarea id="t-n261218-2" data-id="n261218-2"></textarea>
+    <div class="btns">
+      <button type="button" class="ok" data-id="n261218-2">완료</button>
+      <button type="button" class="edit" data-id="n261218-2" hidden>수정</button>
+    </div>
+    <p class="msg" data-id="n261218-2"></p>
+  </div>
+  </div>
 </article>
+<article class="cmt" id="n261218-1" data-id="n261218-1">
+  <button type="button" class="row" data-id="n261218-1" aria-expanded="false">
+    <span class="c-who">윤**</span>
+    <span class="c-pv"><span class="lock">비밀</span>오랜 기간 난임 치료를 받아 왔고, 지금 다니는 병원에서도 어렵다는 얘기를 들은 분이에요. 아직 포기하고 싶지 않다며, 원장님께 초진을 받으러 가도 되는지 조심스럽게 묻는 비밀댓글이에요. 자세한 내용(병력·수치)은 아래 버튼으로 블로그에서 직접 봐 주세요.</span>
+    <span class="c-dt">12.11</span>
+    <span class="c-st"><span class="st" data-id="n261218-1">답변 전</span></span>
+    <span class="c-ar" aria-hidden="true">⌄</span>
+  </button>
+  <div class="detail">
+  <div class="top">
+    
+    <div class="sum"><span>요약</span>오랜 기간 난임 치료를 받아 왔고, 지금 다니는 병원에서도 어렵다는 얘기를 들은 분이에요. 아직 포기하고 싶지 않다며, 원장님께 초진을 받으러 가도 되는지 조심스럽게 묻는 비밀댓글이에요. 자세한 내용(병력·수치)은 아래 버튼으로 블로그에서 직접 봐 주세요.</div><a class="go" href="https://blog.naver.com/snyou_dr/224510234212" target="_blank" rel="noopener">블로그에서 원문 보기 →</a>
+  </div>
+  <div class="bottom">
+    <label class="lb" for="t-n261218-1">원장님 답변</label>
+    <textarea id="t-n261218-1" data-id="n261218-1"></textarea>
+    <div class="btns">
+      <button type="button" class="ok" data-id="n261218-1">완료</button>
+      <button type="button" class="edit" data-id="n261218-1" hidden>수정</button>
+    </div>
+    <p class="msg" data-id="n261218-1"></p>
+  </div>
+  </div>
+</article></section>
   </div>
 </div>
 <script>
@@ -518,6 +504,7 @@ function show(id, it) {
   st.textContent = done ? "완료" : "답변 전";
   st.title = done ? fmt(it.updatedAt) : "";
   const n = $$(".cmt.done").length, t = $$(".cmt").length; $(".cn").textContent = t + "개 중 " + n + "개 완료"; $(".bar i").style.width = (t ? n / t * 100 : 0) + "%";
+  $$(".grp").forEach(g => { $(".gn", g).innerHTML = $$(".cmt", g).length + "개 · <b>" + $$(".cmt.done", g).length + "개 완료</b>"; });
 }
 function toggle(id, open) {
   const c = $("#" + id); open = open == null ? !c.classList.contains("open") : open;
