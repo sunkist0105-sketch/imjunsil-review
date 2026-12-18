@@ -67,6 +67,7 @@ textarea:focus { outline:none; border-color:var(--olive); box-shadow:0 0 0 3px r
 button:disabled { opacity:.5; }
 .msg { min-height:1.4em; margin:10px 0 0; font-weight:700; color:var(--olive); font-size:16px; }
 .msg.err { color:var(--warn); }
+.cmt[data-posted="1"] .st { color:var(--ink); background:var(--point); border-color:var(--point); }
 @media (max-width:640px) {
   .wrap { padding-top:32px; } h1 { font-size:34px; } .top, .bottom { padding-left:16px; padding-right:16px; }
   .cols { display:none; }
@@ -374,7 +375,7 @@ button:disabled { opacity:.5; }
     <p class="msg" data-id="i261218-8"></p>
   </div>
   </div>
-</article><div class="post-h"><span class="pt"><small>게시물</small>엽산, 남편도 같이 먹어야 할까요?</span><span class="pc">댓글 1개</span><a href="https://www.instagram.com/sayjeong/reel/Dgw48z0lWot/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261218-5" data-id="i261218-5">
+</article><div class="post-h"><span class="pt"><small>게시물</small>엽산, 남편도 같이 먹어야 할까요?</span><span class="pc">댓글 1개</span><a href="https://www.instagram.com/sayjeong/reel/Dgw48z0lWot/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261218-5" data-id="i261218-5" data-posted="1">
   <button type="button" class="row" data-id="i261218-5" aria-expanded="false">
     <span class="c-who">dr_uterus_kr</span>
     <span class="c-pv">남편들에게도 공유해주세요 😍</span>
@@ -496,12 +497,12 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const fmt = t => { try { const d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate() + " " + d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); } catch (e) { return ""; } };
 function show(id, it) {
   // it = 저장된 답변(완료) 또는 null(작성 중)
-  const card = $("#" + id), st = $('.st[data-id="' + id + '"]'), done = !!it && it.choice === "ok";
+  const card = $("#" + id), st = $('.st[data-id="' + id + '"]'), posted = card.dataset.posted === "1", done = posted || (!!it && it.choice === "ok");
   card.classList.toggle("done", done);
   $("#t-" + id).readOnly = done;
   $('.ok[data-id="' + id + '"]').hidden = done;
-  $('.edit[data-id="' + id + '"]').hidden = !done;
-  st.textContent = done ? "완료" : "답변 전";
+  $('.edit[data-id="' + id + '"]').hidden = !done || posted;  // 답글이 이미 달린 댓글은 고치지 않음
+  st.textContent = posted ? "달림" : done ? "완료" : "답변 전";
   st.title = done ? fmt(it.updatedAt) : "";
 }
 function toggle(id, open) {
