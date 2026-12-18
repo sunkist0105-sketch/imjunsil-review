@@ -502,7 +502,7 @@ function show(id, it) {
   $("#t-" + id).readOnly = done;
   $('.ok[data-id="' + id + '"]').hidden = done;
   $('.edit[data-id="' + id + '"]').hidden = !done || posted;  // 답글이 이미 달린 댓글은 고치지 않음
-  st.textContent = posted ? "달림" : done ? "완료" : "답변 전";
+  st.textContent = posted ? "완료" : done ? "저장됨" : "답변 전";
   st.title = done ? fmt(it.updatedAt) : "";
 }
 function toggle(id, open) {
