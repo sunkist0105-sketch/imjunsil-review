@@ -20,14 +20,10 @@ h1 { font-size:40px; font-weight:900; letter-spacing:-.035em; line-height:1.25; 
 h1 mark { background:linear-gradient(transparent 62%, var(--point) 62%, var(--point) 92%, transparent 92%); color:inherit; padding:0 2px; }
 .hero p { margin:0; color:var(--muted); font-size:19px; }
 .count { display:flex; align-items:center; gap:12px; margin:0 0 18px; font-size:17px; font-weight:700; color:var(--muted); }
-.bar { flex:1; height:6px; background:var(--soft); border-radius:3px; overflow:hidden; }
-.bar i { display:block; height:100%; width:0; background:var(--olive); transition:width .3s; }
 /* 목록: 줄마다 같은 칸(플랫폼 · 작성자 · 내용 · 날짜 · 상태)이 세로로 맞춰진다. 줄을 누르면 아래로 펼쳐짐 */
 .grp { margin-bottom:40px; }
 .grp-h { display:flex; align-items:baseline; gap:10px; margin:0 0 10px; padding-bottom:10px; border-bottom:2px solid var(--ink); }
 .grp-h h2 { margin:0; font-size:26px; font-weight:900; letter-spacing:-.02em; }
-.grp-h .gn { font-size:16px; font-weight:700; color:var(--muted); }
-.grp-h .gn b { color:var(--olive); }
 .cols, .row { display:grid; grid-template-columns:150px minmax(0,1fr) 58px 88px 22px; align-items:center; column-gap:14px; }
 .cols { padding:10px 14px; font-size:14px; font-weight:800; color:var(--muted); border-bottom:1.5px solid var(--line); }
 .cols span:nth-child(3), .cols span:nth-child(4) { text-align:center; }
@@ -82,9 +78,8 @@ button:disabled { opacity:.5; }
 <body>
 <div class="wrap">
   <header class="hero"><p class="brand">김세정의 임신준비실</p><h1>원장님 <mark>댓글함</mark></h1></header>
-  <div class="count"><span class="cn"></span><span class="bar"><i></i></span></div>
   <div class="list">
-    <section class="grp"><header class="grp-h"><h2>인스타</h2><span class="gn"></span></header><div class="cols"><span>작성자</span><span>내용</span><span>날짜</span><span>상태</span><span></span></div><div class="post-h"><span class="pt"><small>게시물</small>과배란 주사 맞으면 왜 이렇게 힘들까요? (롱진 공동 릴스)</span><span class="pc">댓글 6개</span><a href="https://www.instagram.com/p/DgPhhOOIIgf/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261218-11" data-id="i261218-11">
+    <section class="grp"><header class="grp-h"><h2>인스타</h2></header><div class="cols"><span>작성자</span><span>내용</span><span>날짜</span><span>상태</span><span></span></div><div class="post-h"><span class="pt"><small>게시물</small>과배란 주사 맞으면 왜 이렇게 힘들까요? (롱진 공동 릴스)</span><span class="pc">댓글 6개</span><a href="https://www.instagram.com/p/DgPhhOOIIgf/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261218-11" data-id="i261218-11">
   <button type="button" class="row" data-id="i261218-11" aria-expanded="false">
     <span class="c-who">darya.bear</span>
     <span class="c-pv">(yo.jamjam 님 댓글에 단 답글) @yo.jamjam 맞아 근데 임신을 때 활신 더 많나요 한 50-100배 정도</span>
@@ -424,7 +419,7 @@ button:disabled { opacity:.5; }
   </div>
   </div>
 </article></section>
-<section class="grp"><header class="grp-h"><h2>블로그</h2><span class="gn"></span></header><div class="cols"><span>작성자</span><span>내용</span><span>날짜</span><span>상태</span><span></span></div><div class="post-h"><span class="pt"><small>게시물</small>난소 나이 42세, 그 숫자 보고 울컥하셨나요?</span><span class="pc">댓글 2개</span><a href="https://blog.naver.com/snyou_dr/224510234212" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="n261218-2" data-id="n261218-2">
+<section class="grp"><header class="grp-h"><h2>블로그</h2></header><div class="cols"><span>작성자</span><span>내용</span><span>날짜</span><span>상태</span><span></span></div><div class="post-h"><span class="pt"><small>게시물</small>난소 나이 42세, 그 숫자 보고 울컥하셨나요?</span><span class="pc">댓글 2개</span><a href="https://blog.naver.com/snyou_dr/224510234212" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="n261218-2" data-id="n261218-2">
   <button type="button" class="row" data-id="n261218-2" aria-expanded="false">
     <span class="c-who">뷰티졸리</span>
     <span class="c-pv">저는 집에가서 남편 잡고 울었습니다. 준비하는 시간이 짧을수 있겠구나 싶어서요 ~ 예상보다 적은 숫자에 놀랐다가 슬펐다가 빨리 준비해야 겠구나 그런 생각이 들었어요</span>
@@ -485,8 +480,6 @@ function show(id, it) {
   $('.edit[data-id="' + id + '"]').hidden = !done;
   st.textContent = done ? "완료" : "답변 전";
   st.title = done ? fmt(it.updatedAt) : "";
-  const n = $$(".cmt.done").length, t = $$(".cmt").length; $(".cn").textContent = t + "개 중 " + n + "개 완료"; $(".bar i").style.width = (t ? n / t * 100 : 0) + "%";
-  $$(".grp").forEach(g => { $(".gn", g).innerHTML = $$(".cmt", g).length + "개 · <b>" + $$(".cmt.done", g).length + "개 완료</b>"; });
 }
 function toggle(id, open) {
   const c = $("#" + id); open = open == null ? !c.classList.contains("open") : open;
