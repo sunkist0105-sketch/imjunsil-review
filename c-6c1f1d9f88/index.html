@@ -24,7 +24,7 @@ h1 mark { background:linear-gradient(transparent 62%, var(--point) 62%, var(--po
 .grp { margin-bottom:40px; }
 .grp-h { display:flex; align-items:baseline; gap:10px; margin:0 0 10px; padding-bottom:10px; border-bottom:2px solid var(--ink); }
 .grp-h h2 { margin:0; font-size:26px; font-weight:900; letter-spacing:-.02em; }
-.cols, .row { display:grid; grid-template-columns:150px minmax(0,1fr) 58px 88px 22px; align-items:center; column-gap:14px; }
+.cols, .row { display:grid; grid-template-columns:150px minmax(0,1fr) 58px 132px 22px; align-items:center; column-gap:14px; }
 .cols { padding:10px 14px; font-size:14px; font-weight:800; color:var(--muted); border-bottom:1.5px solid var(--line); }
 .cols span:nth-child(3), .cols span:nth-child(4) { text-align:center; }
 .cmt { border-bottom:1.5px solid var(--line); }
@@ -42,7 +42,8 @@ h1 mark { background:linear-gradient(transparent 62%, var(--point) 62%, var(--po
 .pf { background:var(--ink); color:#fff; }
 .lock { background:#fff; border:1.5px solid var(--warn); color:var(--warn); }
 .st { display:inline-block; font-size:13px; font-weight:800; color:var(--muted); border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:1px 10px; white-space:nowrap; }
-.cmt.done .st { color:#fff; background:var(--olive); border-color:var(--olive); }
+.cmt.done .st { color:var(--olive); background:#fff; border-color:var(--olive); }
+.cmt[data-hold] .st { color:var(--warn); background:#fff; border-color:var(--warn); }
 .detail { display:none; border-top:1.5px dashed var(--line); }
 .cmt.open .detail { display:block; }
 .top { background:var(--soft); padding:18px 24px 18px; }
@@ -79,52 +80,29 @@ button:disabled { opacity:.5; }
 <div class="wrap">
   <header class="hero"><p class="brand">김세정의 임신준비실</p><h1>원장님 <mark>댓글함</mark></h1></header>
   <div class="list">
-    <section class="grp"><header class="grp-h"><h2>유튜브</h2></header><div class="cols"><span>작성자</span><span>내용</span><span>날짜</span><span>상태</span><span></span></div><div class="post-h"><span class="pt"><small>게시물</small>임신 시도 6개월째인 만 37세 부부, 난임병원에 가 볼 때입니다 | 첫 진료 전에 알아 둘 것</span><span class="pc">댓글 1개</span><a href="https://www.youtube.com/watch?v=OpSRHevIUeI&amp;lc=UgyPBdU2jPldGGuG4Ml4AaABAg" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="y261220-2" data-id="y261220-2">
-  <button type="button" class="row" data-id="y261220-2" aria-expanded="false">
-    <span class="c-who">@집사부부0327</span>
-    <span class="c-pv">딱 저네요..제목이..ㅋ</span>
-    <span class="c-dt">12.20</span>
-    <span class="c-st"><span class="st" data-id="y261220-2">답변 전</span></span>
+    <section class="grp"><header class="grp-h"><h2>인스타</h2></header><div class="cols"><span>작성자</span><span>내용</span><span>날짜</span><span>상태</span><span></span></div><div class="post-h"><span class="pt"><small>게시물</small>임신 준비, 여기엔 돈 안 쓰셔도 돼요</span><span class="pc">댓글 1개</span><a href="https://www.instagram.com/p/DhIEJrFEc_m/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261220-1" data-id="i261220-1" data-hold="1">
+  <button type="button" class="row" data-id="i261220-1" aria-expanded="false">
+    <span class="c-who">choo_pil</span>
+    <span class="c-pv">영양제 고민되는데 시원시원하시네요!😍</span>
+    <span class="c-dt">12.19</span>
+    <span class="c-st"><span class="st" data-id="i261220-1">답변 전</span></span>
     <span class="c-ar" aria-hidden="true">⌄</span>
   </button>
   <div class="detail">
   <div class="top">
-    <blockquote class="orig">딱 저네요..제목이..ㅋ</blockquote><a class="go" href="https://www.youtube.com/watch?v=OpSRHevIUeI&amp;lc=UgyPBdU2jPldGGuG4Ml4AaABAg" target="_blank" rel="noopener">유튜브에서 원문 보기 →</a>
+    <blockquote class="orig">영양제 고민되는데 시원시원하시네요!😍</blockquote><a class="go" href="https://www.instagram.com/p/DhIEJrFEc_m/" target="_blank" rel="noopener">인스타에서 원문 보기 →</a>
   </div>
   <div class="bottom">
-    <label class="lb" for="t-y261220-2">원장님 답변</label>
-    <textarea id="t-y261220-2" data-id="y261220-2"></textarea>
+    <label class="lb" for="t-i261220-1">원장님 답변</label>
+    <textarea id="t-i261220-1" data-id="i261220-1"></textarea>
     <div class="btns">
-      <button type="button" class="ok" data-id="y261220-2">완료</button>
-      <button type="button" class="edit" data-id="y261220-2" hidden>수정</button>
+      <button type="button" class="ok" data-id="i261220-1">완료</button>
+      <button type="button" class="edit" data-id="i261220-1" hidden>수정</button>
     </div>
-    <p class="msg" data-id="y261220-2"></p>
+    <p class="msg" data-id="i261220-1"></p>
   </div>
   </div>
-</article><div class="post-h"><span class="pt"><small>게시물</small>난임병원 갈 때 모르고 가면 안 되는 용어 (쇼츠)</span><span class="pc">댓글 1개</span><a href="https://www.youtube.com/watch?v=hWOZRZ7YqbY&amp;lc=Ugzpv2XhQpzUkFBsC394AaABAg" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="y261220-1" data-id="y261220-1">
-  <button type="button" class="row" data-id="y261220-1" aria-expanded="false">
-    <span class="c-who">@Dr.Procrastinator</span>
-    <span class="c-pv">인공수정이 시험관인 줄 알았어요 😅</span>
-    <span class="c-dt">12.20</span>
-    <span class="c-st"><span class="st" data-id="y261220-1">답변 전</span></span>
-    <span class="c-ar" aria-hidden="true">⌄</span>
-  </button>
-  <div class="detail">
-  <div class="top">
-    <blockquote class="orig">인공수정이 시험관인 줄 알았어요 😅</blockquote><a class="go" href="https://www.youtube.com/watch?v=hWOZRZ7YqbY&amp;lc=Ugzpv2XhQpzUkFBsC394AaABAg" target="_blank" rel="noopener">유튜브에서 원문 보기 →</a>
-  </div>
-  <div class="bottom">
-    <label class="lb" for="t-y261220-1">원장님 답변</label>
-    <textarea id="t-y261220-1" data-id="y261220-1"></textarea>
-    <div class="btns">
-      <button type="button" class="ok" data-id="y261220-1">완료</button>
-      <button type="button" class="edit" data-id="y261220-1" hidden>수정</button>
-    </div>
-    <p class="msg" data-id="y261220-1"></p>
-  </div>
-  </div>
-</article></section>
-<section class="grp"><header class="grp-h"><h2>인스타</h2></header><div class="cols"><span>작성자</span><span>내용</span><span>날짜</span><span>상태</span><span></span></div><div class="post-h"><span class="pt"><small>게시물</small>과배란 주사 맞으면 왜 이렇게 힘들까요? (롱진 공동 릴스)</span><span class="pc">댓글 5개</span><a href="https://www.instagram.com/p/DgPhhOOIIgf/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261218-11" data-id="i261218-11">
+</article><div class="post-h"><span class="pt"><small>게시물</small>과배란 주사 맞으면 왜 이렇게 힘들까요? (롱진 공동 릴스)</span><span class="pc">댓글 6개</span><a href="https://www.instagram.com/p/DgPhhOOIIgf/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261218-11" data-id="i261218-11" data-hold="1">
   <button type="button" class="row" data-id="i261218-11" aria-expanded="false">
     <span class="c-who">darya.bear</span>
     <span class="c-pv">(yo.jamjam 님 댓글에 단 답글) @yo.jamjam 맞아 근데 임신을 때 활신 더 많나요 한 50-100배 정도</span>
@@ -170,7 +148,7 @@ button:disabled { opacity:.5; }
   </div>
   </div>
 </article>
-<article class="cmt" id="i261218-15" data-id="i261218-15">
+<article class="cmt" id="i261218-15" data-id="i261218-15" data-hold="1">
   <button type="button" class="row" data-id="i261218-15" aria-expanded="false">
     <span class="c-who">garosu.misook</span>
     <span class="c-pv">최저용량인데 ㅜ과배란주사아니고 위고비맞은줄ㅜ</span>
@@ -193,7 +171,30 @@ button:disabled { opacity:.5; }
   </div>
   </div>
 </article>
-<article class="cmt" id="i261218-13" data-id="i261218-13">
+<article class="cmt" id="i261218-10" data-id="i261218-10" data-hold="1">
+  <button type="button" class="row" data-id="i261218-10" aria-expanded="false">
+    <span class="c-who">yo.jamjam</span>
+    <span class="c-pv">29개 채취하면 29배 올라간건가여</span>
+    <span class="c-dt">12.04</span>
+    <span class="c-st"><span class="st" data-id="i261218-10">답변 전</span></span>
+    <span class="c-ar" aria-hidden="true">⌄</span>
+  </button>
+  <div class="detail">
+  <div class="top">
+    <blockquote class="orig">29개 채취하면 29배 올라간건가여</blockquote><a class="go" href="https://www.instagram.com/p/DgPhhOOIIgf/" target="_blank" rel="noopener">인스타에서 원문 보기 →</a>
+  </div>
+  <div class="bottom">
+    <label class="lb" for="t-i261218-10">원장님 답변</label>
+    <textarea id="t-i261218-10" data-id="i261218-10"></textarea>
+    <div class="btns">
+      <button type="button" class="ok" data-id="i261218-10">완료</button>
+      <button type="button" class="edit" data-id="i261218-10" hidden>수정</button>
+    </div>
+    <p class="msg" data-id="i261218-10"></p>
+  </div>
+  </div>
+</article>
+<article class="cmt" id="i261218-13" data-id="i261218-13" data-hold="1">
   <button type="button" class="row" data-id="i261218-13" aria-expanded="false">
     <span class="c-who">12roopy</span>
     <span class="c-pv">우왓 갑자기 김세정교수님이🙌교수님최고에요❤️</span>
@@ -238,7 +239,7 @@ button:disabled { opacity:.5; }
     <p class="msg" data-id="i261218-14"></p>
   </div>
   </div>
-</article><div class="post-h"><span class="pt"><small>게시물</small>난임 검사, 아내만 받으면 될까요?</span><span class="pc">댓글 1개</span><a href="https://www.instagram.com/sayjeong/reel/Dg9w7Z5CtF0/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261218-1" data-id="i261218-1">
+</article><div class="post-h"><span class="pt"><small>게시물</small>난임 검사, 아내만 받으면 될까요?</span><span class="pc">댓글 1개</span><a href="https://www.instagram.com/sayjeong/reel/Dg9w7Z5CtF0/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261218-1" data-id="i261218-1" data-hold="1">
   <button type="button" class="row" data-id="i261218-1" aria-expanded="false">
     <span class="c-who">choo_pil</span>
     <span class="c-pv">남성분들 원인도 많은편이죠 요새는 😢</span>
@@ -260,7 +261,7 @@ button:disabled { opacity:.5; }
     <p class="msg" data-id="i261218-1"></p>
   </div>
   </div>
-</article><div class="post-h"><span class="pt"><small>게시물</small>다음주부터 3인 진료~!! (병원 소식 사진)</span><span class="pc">댓글 3개</span><a href="https://www.instagram.com/sayjeong/p/Dg3rwKriHlW/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261218-2" data-id="i261218-2">
+</article><div class="post-h"><span class="pt"><small>게시물</small>다음주부터 3인 진료~!! (병원 소식 사진)</span><span class="pc">댓글 3개</span><a href="https://www.instagram.com/sayjeong/p/Dg3rwKriHlW/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261218-2" data-id="i261218-2" data-hold="1">
   <button type="button" class="row" data-id="i261218-2" aria-expanded="false">
     <span class="c-who">ip_test.63</span>
     <span class="c-pv">세정원장님 작년에 차병원에서 뵈었었는데 다음번에는 에스엔유로 뵈러갈게요 축하드려요~👏👏</span>
@@ -283,7 +284,7 @@ button:disabled { opacity:.5; }
   </div>
   </div>
 </article>
-<article class="cmt" id="i261218-3" data-id="i261218-3">
+<article class="cmt" id="i261218-3" data-id="i261218-3" data-hold="1">
   <button type="button" class="row" data-id="i261218-3" aria-expanded="false">
     <span class="c-who">uljin_hair</span>
     <span class="c-pv">원장님 추카드려요~~♡♡</span>
@@ -306,7 +307,7 @@ button:disabled { opacity:.5; }
   </div>
   </div>
 </article>
-<article class="cmt" id="i261218-4" data-id="i261218-4">
+<article class="cmt" id="i261218-4" data-id="i261218-4" data-hold="1">
   <button type="button" class="row" data-id="i261218-4" aria-expanded="false">
     <span class="c-who">long.zine</span>
     <span class="c-pv">축하드려요 👏</span>
@@ -328,7 +329,7 @@ button:disabled { opacity:.5; }
     <p class="msg" data-id="i261218-4"></p>
   </div>
   </div>
-</article><div class="post-h"><span class="pt"><small>게시물</small>첫째 낳고, 둘째는 언제 가져야 할까요?</span><span class="pc">댓글 2개</span><a href="https://www.instagram.com/sayjeong/reel/DgrvV6lGTP7/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261218-9" data-id="i261218-9">
+</article><div class="post-h"><span class="pt"><small>게시물</small>첫째 낳고, 둘째는 언제 가져야 할까요?</span><span class="pc">댓글 2개</span><a href="https://www.instagram.com/sayjeong/reel/DgrvV6lGTP7/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261218-9" data-id="i261218-9" data-hold="1">
   <button type="button" class="row" data-id="i261218-9" aria-expanded="false">
     <span class="c-who">00jmnbv</span>
     <span class="c-pv">첫째 조산했다면 둘째는 그럴가능성이 더 커지겠죠?</span>
@@ -351,7 +352,7 @@ button:disabled { opacity:.5; }
   </div>
   </div>
 </article>
-<article class="cmt" id="i261218-8" data-id="i261218-8">
+<article class="cmt" id="i261218-8" data-id="i261218-8" data-hold="1">
   <button type="button" class="row" data-id="i261218-8" aria-expanded="false">
     <span class="c-who">kllm_pqo</span>
     <span class="c-pv">오ㅠㅠ 첫째 제왕때 1년6개월이라 들어서 꾹꾹 참고있는데 지금 출산 8개월차 둘째 너무 갖고싶거든요… 바로 준비 할게요!!!</span>
@@ -373,7 +374,7 @@ button:disabled { opacity:.5; }
     <p class="msg" data-id="i261218-8"></p>
   </div>
   </div>
-</article><div class="post-h"><span class="pt"><small>게시물</small>자녀 계획 짜서 병원 가면, 의사는 어떻게 볼까요?</span><span class="pc">댓글 2개</span><a href="https://www.instagram.com/sayjeong/reel/DguUNDkjwe_/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261218-6" data-id="i261218-6">
+</article><div class="post-h"><span class="pt"><small>게시물</small>자녀 계획 짜서 병원 가면, 의사는 어떻게 볼까요?</span><span class="pc">댓글 2개</span><a href="https://www.instagram.com/sayjeong/reel/DguUNDkjwe_/" target="_blank" rel="noopener">게시물 보기 →</a></div><article class="cmt" id="i261218-6" data-id="i261218-6" data-hold="1">
   <button type="button" class="row" data-id="i261218-6" aria-expanded="false">
     <span class="c-who">dr_uterus_kr</span>
     <span class="c-pv">계획이 확실하면 너무 좋죠 👏</span>
@@ -396,7 +397,7 @@ button:disabled { opacity:.5; }
   </div>
   </div>
 </article>
-<article class="cmt" id="i261218-7" data-id="i261218-7">
+<article class="cmt" id="i261218-7" data-id="i261218-7" data-hold="1">
   <button type="button" class="row" data-id="i261218-7" aria-expanded="false">
     <span class="c-who">pellong.pellong</span>
     <span class="c-pv">선생님 저 싱글이라 차병원에서 쌤에게 시술 받았어요. 세번째 하려고 했는데 병원에 안계셔서 절망이었는데 쌤을 찾음… 😍 남자친구랑 계속 시도 중인데 나이가 많아서 안돼요.. 😢이번에 남자친구 데리고 쌤 병원에 같이 가보려구요..</span>
@@ -478,8 +479,10 @@ function show(id, it) {
   $("#t-" + id).readOnly = done;
   $('.ok[data-id="' + id + '"]').hidden = done;
   $('.edit[data-id="' + id + '"]').hidden = !done;
-  st.textContent = done ? "완료" : "답변 전";
-  st.title = done ? fmt(it.updatedAt) : "";
+  // 261221: 답글이 실제로 달린 댓글은 목록에서 빠진다. 여기 남은 건 아직 안 달린 것 — "완료"로 보이면 달린 줄 알아서 바꿈
+  const hold = card.hasAttribute("data-hold");
+  st.textContent = hold ? "보류" : (done ? "답변함 · 안 달림" : "답변 전");
+  st.title = hold ? "지금은 달지 않고 잠시 보류 중인 댓글이에요" : (done ? "답변 저장 " + fmt(it.updatedAt) + " · 아직 댓글에 안 달렸어요" : "");
 }
 function toggle(id, open) {
   const c = $("#" + id); open = open == null ? !c.classList.contains("open") : open;
