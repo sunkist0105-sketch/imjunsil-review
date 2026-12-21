@@ -155,8 +155,11 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const fmt = t => { try { const d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate() + " " + d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); } catch (e) { return ""; } };
 function show(id, it) {
   // it = 저장된 답변(완료) 또는 null(작성 중)
-  // 261221 사용자: 완료 = 실제로 댓글이 달림(만들 때 정함), 안 달렸으면 저장했어도 답변 전
+  // 261221 사용자(나중 지시): 원장님이 답변을 적어 저장하면 바로 "답변 완료". 실제로 댓글에 달린 것은 목록에서 빠짐.
   const done = !!it && it.choice === "ok";
+  const card = $("#" + id), st = $(".st", card);
+  card.classList.toggle("done", done);
+  if (st) st.textContent = done ? "답변 완료" : "답변 전";
   $("#t-" + id).readOnly = done;
   $('.ok[data-id="' + id + '"]').hidden = done;
   $('.edit[data-id="' + id + '"]').hidden = !done;
@@ -177,7 +180,7 @@ document.addEventListener("click", async e => {
   try {
     const r = await fetch(API, { method: "POST", body: JSON.stringify({ ep: EP, items: [{ section: id, text, choice: "ok" }] }) });
     const j = await r.json(); if (!j.ok) throw new Error(j.error);
-    show(id, { choice: "ok", updatedAt: j.savedAt }); m.textContent = "저장했어요. 댓글에 달리면 완료로 바뀌어요.";
+    show(id, { choice: "ok", updatedAt: j.savedAt }); m.textContent = "저장했어요.";
   } catch (err) { m.textContent = "저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요."; m.className = "msg err"; }
   finally { b.disabled = false; }
 });
